@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 const { lang, p, next } = Astro.props as { lang: Lang; p: any; next: any }; const u = t(lang); const L = u.project; const d = p.data; const { Content } = await render(p);
 const size = (p: string, ltr = false) => { const m = fs.statSync('public/' + p).size / 1048576; return (m < 1 ? m.toFixed(2) : m.toFixed(1)) + (lang === 'ar' && !ltr ? ' ميغابايت' : ' MB'); };
 const src = sourceFiles[d.code] ?? []; const sep = lang === 'ar' ? '، ' : ', ';
-const rows: [string, string][] = [[L.type, d.type], [L.date, d.date]]; if (d.role) rows.push([L.role, d.role]); if (d.team.length) rows.push([L.team, d.team.join(sep === ', ' ? ', ' : '، ')]); if (d.software.length) rows.push([L.software, d.software.join(', ')]); rows.push([L.status, d.status]);
+const rows: [string, string | string[]][] = [[L.type, d.type], [L.date, d.date]]; if (d.role) rows.push([L.role, d.role]); if (d.team.length) rows.push([L.team, d.team]); if (d.software.length) rows.push([L.software, d.software.join(', ')]); rows.push([L.status, d.status]);
 ---
 <Base title={`${d.title}: ${u.short}`} description={d.summary} lang={lang}>
 <Head title={d.title} lead={d.summary} no={d.code} code={d.code} rows={rows} label={u.sheet} />

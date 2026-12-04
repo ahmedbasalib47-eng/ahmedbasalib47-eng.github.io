@@ -88,3 +88,5 @@ body,.top,.tb,.feature,.sheet,.file,table{transition:background-color .2s,color 
 [dir=rtl] .file .ext:after{right:auto;left:-1.5px;border-width:0 0 12px 12px;border-color:transparent transparent var(--blue) var(--paper)}
 [dir=rtl] .fname .meta{text-align:right}
 @media(max-width:520px){.file{grid-template-columns:auto 1fr}.file .act{grid-column:2;justify-self:start}}
+.tb .name{display:block;unicode-bidi:isolate}
+[dir=rtl] .tb .name{text-align:right}

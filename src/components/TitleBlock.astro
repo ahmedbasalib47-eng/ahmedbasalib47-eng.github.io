@@ -1,5 +1,5 @@
 ---
-interface Props { no: string; rows: [string, string][]; label: string }
+interface Props { no: string; rows: [string, string | string[]][]; label: string }
 const { no, rows, label } = Astro.props;
 ---
-<dl class="tb"><div class="no"><dt>{label}</dt><dd>{no}</dd></div>{rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+<dl class="tb"><div class="no"><dt>{label}</dt><dd>{no}</dd></div>{rows.map(([a, b]) => <div><dt>{a}</dt><dd>{Array.isArray(b) ? b.map((x) => <span class="name" dir="ltr">{x}</span>) : b}</dd></div>)}</dl>
