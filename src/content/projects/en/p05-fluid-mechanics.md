@@ -3,6 +3,7 @@ code: P05
 title: "Fluid Mechanics Laboratory"
 date: "2025, Semester 2"
 type: "Group of three"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "Tested in a laboratory"
 gallery:
   - { file: p05/metacentric, title: "Metacentric height trials", tool: "Laboratory data" }

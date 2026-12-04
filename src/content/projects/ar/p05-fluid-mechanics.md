@@ -3,6 +3,7 @@ code: P05
 title: "مختبر ميكانيكا الموائع"
 date: "2025، الفصل الدراسي الثاني"
 type: "مجموعة من ثلاثة طلاب"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "اختُبر في المختبر"
 summary: "خمس تجارب مخبرية تقارن سلوك الماء بالنظرية."
 group: Laboratory

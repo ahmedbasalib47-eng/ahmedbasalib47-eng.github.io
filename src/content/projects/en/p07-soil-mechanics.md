@@ -3,6 +3,7 @@ code: P07
 title: "Soil Mechanics Laboratory"
 date: "2025, Semester 2"
 type: "Group of three"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "Tested in a laboratory and on site"
 summary: "Ten standard soil tests on one sample, from moisture content to the cone penetration test."
 group: Laboratory

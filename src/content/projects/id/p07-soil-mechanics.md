@@ -3,6 +3,7 @@ code: P07
 title: "Praktikum Mekanika Tanah"
 date: "2025, Semester 2"
 type: "Kelompok tiga orang"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "Diuji di laboratorium dan lapangan"
 summary: "Sepuluh pengujian tanah standar pada satu sampel, dari kadar air hingga uji sondir (CPT)."
 group: Laboratory

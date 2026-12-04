@@ -3,6 +3,7 @@ code: P05
 title: "Praktikum Mekanika Fluida"
 date: "2025, Semester 2"
 type: "Kelompok tiga orang"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "Diuji di laboratorium"
 summary: "Lima pengujian laboratorium yang membandingkan perilaku air dengan teori."
 group: Laboratory

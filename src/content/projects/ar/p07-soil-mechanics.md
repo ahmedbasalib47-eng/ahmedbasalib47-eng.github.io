@@ -3,6 +3,7 @@ code: P07
 title: "مختبر ميكانيكا التربة"
 date: "2025، الفصل الدراسي الثاني"
 type: "مجموعة من ثلاثة طلاب"
+team: ["Nanda Akhyar Saifullah", "Muhammad Naufal Anshari", "Ahmed Mohammed Ahmed Basalib"]
 status: "اختُبر في المختبر والموقع"
 summary: "عشرة اختبارات قياسية للتربة على عينة واحدة، من المحتوى المائي حتى اختبار الاختراق المخروطي."
 group: Laboratory
