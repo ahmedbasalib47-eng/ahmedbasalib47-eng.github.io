@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../../layouts/Base.astro'; import TitleBlock from '../../components/TitleBlock.astro'; import Feature from '../../components/Feature.astro';
+import Base from '../../layouts/Base.astro'; import TitleBlock from '../../components/TitleBlock.astro'; import Feature from '../../components/Feature.astro'; import Elevation from '../../components/Elevation.astro';
 import { img } from '../../data/images'; import { experience, credentials, tx } from '../../data/site'; import { projectsIn } from '../../data/projects';
 import { path, t, staticLangPaths, type Lang } from '../../i18n/ui';
 export const getStaticPaths = staticLangPaths;
@@ -8,7 +8,8 @@ const lang = Astro.props.lang as Lang; const u = t(lang); const h = u.home;
 const ps = await projectsIn(lang);
 ---
 <Base title={h.title} lang={lang}>
-<div class="wrap hero"><div><h1>{u.name}</h1><p class="lead">{h.lead}</p><div class="btns"><a class="btn" href={path(lang, '/projects/')}>{h.seeProjects}</a><a class="btn alt" href={path(lang, '/research/')}>{h.seeResearch}</a><a class="btn alt" href={path(lang, '/cv/')}>{h.seeCv}</a></div></div><div><div class="portrait"><Image src={img('portrait')} alt={h.portrait} widths={[360, 720]} sizes="360px" loading="eager" /></div><TitleBlock no="G-001" rows={h.tb} label={u.sheet} /></div></div>
+<div class="wrap hero"><div><p class="kicker"><span class="lvl" aria-hidden="true"></span>{u.kicker}</p><h1>{u.name}</h1><p class="lead">{h.lead}</p><div class="btns"><a class="btn" href={path(lang, '/projects/')}>{h.seeProjects}</a><a class="btn alt" href={path(lang, '/research/')}>{h.seeResearch}</a><a class="btn alt" href={path(lang, '/cv/')}>{h.seeCv}</a></div></div><div><div class="portrait"><Image src={img('portrait')} alt={h.portrait} widths={[360, 720]} sizes="360px" loading="eager" /></div><TitleBlock no="G-001" rows={h.tb} label={u.sheet} /></div></div>
+<Elevation caption={u.elev} />
 <section><div class="wrap"><div class="head"><h2>{h.oneBuilding}</h2></div><div class="three">{h.stages.map(([f, a, b]) => <figure><Image src={img('p01/' + f)} alt={`${a} ${b}`} widths={[400, 800]} sizes="(max-width:820px) 94vw, 400px" /><figcaption><b>{a}</b> {b}</figcaption></figure>)}</div></div></section>
 <section><div class="wrap"><div class="head"><h2>{h.projects}</h2></div>{ps.filter((p) => p.data.featured).map((p) => <Feature p={p} lang={lang} />)}<p class="more"><a href={path(lang, '/projects/')}>{h.allProjects}</a></p></div></section>
 <section class="band"><div class="wrap two"><div><span class="code">R01</span><h2>{h.researchTitle}</h2></div><div><p class="lead">{h.researchLead}</p><p class="meta">{h.researchMeta}</p><p><a href={path(lang, '/research/')}>{h.readPaper}</a></p></div></div></section>

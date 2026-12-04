@@ -29,7 +29,7 @@ const here = (h: string) => p.startsWith(path(lang, h));
 <body>
 <a class="skip" href="#main">{u.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href={path(lang, '/')}>{u.short}</a>
+  <a class="brand" href={path(lang, '/')}><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" /><path d="M10 9h20M10 31h20M20 9v22" class="ibeam" /><path d="M10 9v3M30 9v3M10 31v-3M30 31v-3" /></svg><span><b>{u.short}</b><small>{u.brandLine}</small></span></a>
   <nav aria-label={u.menu}>{nav.map(([h, label]) => <a href={path(lang, h)} aria-current={here(h) ? 'page' : undefined}>{label}</a>)}</nav>
   <div class="lang" aria-label={u.languages}>{langs.map((l) => l === lang ? <b lang={l}>{langNames[l]}</b> : <a href={p.startsWith('/404') ? path(l, '/') : swap(p, l)} lang={l} hreflang={l}>{langNames[l]}</a>)}</div>
 <button type="button" class="theme" aria-label={u.project.theme} title={u.project.theme}><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>

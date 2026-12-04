@@ -10,7 +10,7 @@ export const swap = (pathname: string, to: Lang) => { const rest = pathname.repl
 export const staticLangPaths = () => langs.map((l) => ({ params: { lang: l === 'en' ? undefined : l }, props: { lang: l } }));
 
 const en = {
-  name: 'Ahmed Mohammed Ahmed Basalib', short: 'Ahmed Basalib',
+  name: 'Ahmed Mohammed Ahmed Basalib', short: 'Ahmed Basalib', brandLine: 'Civil Engineering · UII', kicker: 'Civil Engineering · Design · Construction', elev: 'Elevation drawn for this site: a five-storey frame on grids A to F, and a frame under construction. Not to scale.',
   footerLine: 'Civil Engineering, Universitas Islam Indonesia',
   metaDescription: 'Civil Engineering student at Universitas Islam Indonesia. Projects, research, and experience.',
   skip: 'Skip to content', menu: 'Main', languages: 'Language',
@@ -19,7 +19,7 @@ const en = {
   sheet: 'Sheet',
   home: {
     title: 'Ahmed Basalib: Civil Engineering Student',
-    lead: 'Civil Engineering student from Yemen, studying in Yogyakarta, Indonesia. I design, model, and study buildings, with a focus on safe structures and better construction.',
+    lead: 'International Civil Engineering student at Universitas Islam Indonesia, Yogyakarta. I design, model, and study buildings, with a focus on safe structures and better construction.',
     seeProjects: 'See projects', seeResearch: 'See research', seeCv: 'See CV', portrait: 'Ahmed Basalib in a dark suit and tie',
     tb: [['Program', 'Civil Engineering, International Program'], ['University', 'Universitas Islam Indonesia'], ['Open to', 'Internships and research']] as [string, string][],
     oneBuilding: 'One building, from drawing to analysis',
@@ -45,7 +45,7 @@ const en = {
   experience: { title: 'Experience', lead: 'Student leadership and international volunteering.', roles: 'Roles', period: 'Period', periodValue: '2024 to 2026' },
   credentials: { verify: 'Verify certificate', title: 'Credentials', lead: 'Awards, programs, language results, and courses.', count: 'Certificates', record: 'Record', cols: ['Title', 'Organization', 'Date', 'Length'], certificates: 'Certificates', hint: 'Select a certificate to open it.' },
   about: {
-    title: 'About', lead: 'I am a third-year Civil Engineering student from Yemen. I study in the International Program at Universitas Islam Indonesia.',
+    title: 'About', lead: 'I am a third-year international Civil Engineering student in the International Program at Universitas Islam Indonesia.',
     tb: [['Study', 'Bachelor of Civil Engineering'], ['Started', '2024'], ['Location', 'Yogyakarta, Indonesia']] as [string, string][],
     work: 'My work', workText: 'My work combines drawing, 3D building models, structural analysis, and research on better housing.',
     interests: 'Interests', interestList: ['Structural engineering', '3D building models (BIM)', 'Earthquakes and disaster risk', 'Construction management', 'Sustainable infrastructure'],
@@ -67,7 +67,7 @@ const en = {
 type Dict = typeof en;
 
 const id: Dict = {
-  name: 'Ahmed Mohammed Ahmed Basalib', short: 'Ahmed Basalib',
+  name: 'Ahmed Mohammed Ahmed Basalib', short: 'Ahmed Basalib', brandLine: 'Teknik Sipil · UII', kicker: 'Teknik Sipil · Desain · Konstruksi', elev: 'Gambar tampak untuk situs ini: rangka lima lantai pada as A sampai F, dan rangka yang sedang dibangun. Tanpa skala.',
   footerLine: 'Teknik Sipil, Universitas Islam Indonesia',
   metaDescription: 'Mahasiswa Teknik Sipil di Universitas Islam Indonesia. Proyek, penelitian, dan pengalaman.',
   skip: 'Lewati ke konten', menu: 'Utama', languages: 'Bahasa',
@@ -76,7 +76,7 @@ const id: Dict = {
   sheet: 'Lembar',
   home: {
     title: 'Ahmed Basalib: Mahasiswa Teknik Sipil',
-    lead: 'Mahasiswa Teknik Sipil asal Yaman yang berkuliah di Yogyakarta, Indonesia. Saya merancang, memodelkan, dan mengkaji bangunan, dengan fokus pada struktur yang aman dan konstruksi yang lebih baik.',
+    lead: 'Mahasiswa internasional Teknik Sipil di Universitas Islam Indonesia, Yogyakarta. Saya merancang, memodelkan, dan mengkaji bangunan, dengan fokus pada struktur yang aman dan konstruksi yang lebih baik.',
     seeProjects: 'Lihat proyek', seeResearch: 'Lihat penelitian', seeCv: 'Lihat CV', portrait: 'Ahmed Basalib mengenakan jas gelap dan dasi',
     tb: [['Program', 'Teknik Sipil, Program Internasional'], ['Universitas', 'Universitas Islam Indonesia'], ['Terbuka untuk', 'Magang dan penelitian']],
     oneBuilding: 'Satu bangunan, dari gambar hingga analisis',
@@ -102,7 +102,7 @@ const id: Dict = {
   experience: { title: 'Pengalaman', lead: 'Kepemimpinan mahasiswa dan kegiatan relawan internasional.', roles: 'Peran', period: 'Periode', periodValue: '2024 sampai 2026' },
   credentials: { verify: 'Verifikasi sertifikat', title: 'Sertifikat', lead: 'Penghargaan, program, hasil tes bahasa, dan kursus.', count: 'Sertifikat', record: 'Daftar', cols: ['Judul', 'Penyelenggara', 'Tanggal', 'Durasi'], certificates: 'Sertifikat', hint: 'Pilih sertifikat untuk membukanya.' },
   about: {
-    title: 'Tentang', lead: 'Saya mahasiswa Teknik Sipil tahun ketiga asal Yaman. Saya berkuliah di Program Internasional Universitas Islam Indonesia.',
+    title: 'Tentang', lead: 'Saya mahasiswa internasional Teknik Sipil tahun ketiga di Program Internasional Universitas Islam Indonesia.',
     tb: [['Studi', 'Sarjana Teknik Sipil'], ['Mulai', '2024'], ['Lokasi', 'Yogyakarta, Indonesia']],
     work: 'Karya saya', workText: 'Karya saya menggabungkan gambar teknik, model bangunan 3D, analisis struktur, dan penelitian tentang hunian yang lebih baik.',
     interests: 'Minat', interestList: ['Rekayasa struktur', 'Model bangunan 3D (BIM)', 'Gempa bumi dan risiko bencana', 'Manajemen konstruksi', 'Infrastruktur berkelanjutan'],
@@ -122,7 +122,7 @@ const id: Dict = {
 };
 
 const ar: Dict = {
-  name: 'أحمد محمد أحمد باصليب', short: 'أحمد باصليب',
+  name: 'أحمد محمد أحمد باصليب', short: 'أحمد باصليب', brandLine: 'الهندسة المدنية · UII', kicker: 'الهندسة المدنية · التصميم · التشييد', elev: 'رسم واجهة أُعدّ لهذا الموقع: هيكل من خمسة طوابق على المحاور من A إلى F، وهيكل قيد الإنشاء. بدون مقياس.',
   footerLine: 'الهندسة المدنية، الجامعة الإسلامية الإندونيسية',
   metaDescription: 'طالب هندسة مدنية في الجامعة الإسلامية الإندونيسية. المشاريع والبحث والخبرات.',
   skip: 'انتقل إلى المحتوى', menu: 'القائمة الرئيسية', languages: 'اللغة',
@@ -131,7 +131,7 @@ const ar: Dict = {
   sheet: 'اللوحة',
   home: {
     title: 'أحمد باصليب: طالب هندسة مدنية',
-    lead: 'طالب هندسة مدنية من اليمن، أدرس في يوجياكارتا بإندونيسيا. أصمّم المباني وأنمذجها وأدرسها، مع التركيز على سلامة المنشآت وتحسين أساليب البناء.',
+    lead: 'طالب دولي في الهندسة المدنية بالجامعة الإسلامية الإندونيسية في يوجياكارتا. أصمّم المباني وأنمذجها وأدرسها، مع التركيز على سلامة المنشآت وتحسين أساليب البناء.',
     seeProjects: 'عرض المشاريع', seeResearch: 'عرض البحث', seeCv: 'السيرة الذاتية', portrait: 'أحمد باصليب ببدلة داكنة وربطة عنق',
     tb: [['البرنامج', 'الهندسة المدنية، البرنامج الدولي'], ['الجامعة', 'الجامعة الإسلامية الإندونيسية'], ['متاح لـ', 'التدريب والبحث']],
     oneBuilding: 'مبنى واحد، من الرسم إلى التحليل',
@@ -157,7 +157,7 @@ const ar: Dict = {
   experience: { title: 'الخبرات', lead: 'القيادة الطلابية والتطوع الدولي.', roles: 'الأدوار', period: 'الفترة', periodValue: 'من 2024 إلى 2026' },
   credentials: { verify: 'التحقق من الشهادة', title: 'الشهادات', lead: 'الجوائز والبرامج ونتائج اللغة والدورات.', count: 'الشهادات', record: 'السجل', cols: ['العنوان', 'الجهة', 'التاريخ', 'المدة'], certificates: 'صور الشهادات', hint: 'اختر شهادة لفتحها.' },
   about: {
-    title: 'نبذة عني', lead: 'أنا طالب في السنة الثالثة بقسم الهندسة المدنية، من اليمن، أدرس في البرنامج الدولي بالجامعة الإسلامية الإندونيسية.',
+    title: 'نبذة عني', lead: 'أنا طالب دولي في السنة الثالثة بقسم الهندسة المدنية، أدرس في البرنامج الدولي بالجامعة الإسلامية الإندونيسية.',
     tb: [['الدراسة', 'بكالوريوس الهندسة المدنية'], ['البداية', '2024'], ['الموقع', 'يوجياكارتا، إندونيسيا']],
     work: 'عملي', workText: 'يجمع عملي بين الرسم الهندسي ونمذجة المباني ثلاثية الأبعاد والتحليل الإنشائي والبحث في تحسين المساكن.',
     interests: 'اهتماماتي', interestList: ['الهندسة الإنشائية', 'نمذجة معلومات البناء (BIM)', 'الزلازل ومخاطر الكوارث', 'إدارة المشاريع الإنشائية', 'البنية التحتية المستدامة'],
