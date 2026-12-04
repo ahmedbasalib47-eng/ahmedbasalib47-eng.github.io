@@ -26,5 +26,5 @@ export const skills = [
   { group: 'Drawing', items: 'AutoCAD', proof: ['P01', 'P02'] }, { group: '3D building models', items: 'Revit', proof: ['P01', 'P02'] },
   { group: 'Structural analysis', items: 'SAP2000', proof: ['P01'] }, { group: 'Calculations', items: 'Microsoft Excel', proof: ['P01'] },
   { group: 'Planning', items: 'ProjectLibre', proof: ['P01'] }, { group: 'Technical reports', items: 'Report writing', proof: ['P01', 'P04', 'P06'] },
-  { group: 'Laboratory', items: 'Fluid mechanics tests', proof: ['P05'] }, { group: 'Research', items: 'Literature review', proof: ['R01'] },
+  { group: 'Laboratory', items: 'Fluid and soil mechanics tests', proof: ['P05', 'P07'] }, { group: 'Research', items: 'Literature review', proof: ['R01'] },
 ];

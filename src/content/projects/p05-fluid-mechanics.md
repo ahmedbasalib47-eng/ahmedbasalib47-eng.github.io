@@ -4,8 +4,13 @@ title: "Fluid Mechanics Laboratory"
 date: "2025, Semester 2"
 type: "Group of three"
 status: "Tested in a laboratory"
+gallery:
+  - { file: p05/metacentric, title: "Metacentric height trials", tool: "Laboratory data" }
+  - { file: p05/jet, title: "Impact of a jet", tool: "Laboratory data" }
 summary: "Five laboratory tests comparing water behavior with theory."
 group: Laboratory
+reports:
+  - { title: "Practicum report", file: P05_Fluid_Mechanics_Practicum_Report.pdf, pages: 15 }
 ---
 | Test | Reported result |
 |---|---|

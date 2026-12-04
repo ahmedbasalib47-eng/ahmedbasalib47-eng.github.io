@@ -20,6 +20,9 @@ gallery:
   - { file: p02/pool, title: "Pool and landscape", tool: "Revit" }
   - { file: p02/interior, title: "Interior views", tool: "Revit" }
   - { file: p02/frame, title: "Structural layout", tool: "Revit" }
+reports:
+  - { title: "AutoCAD drawing set", file: P02_Villa_AutoCAD_Drawings.pdf, pages: 24 }
+  - { title: "Revit drawing set", file: P02_Villa_Revit_Drawings.pdf, pages: 39 }
 ---
 ## The design
 - Assumed lot: 24 x 32 m, or 768 m²

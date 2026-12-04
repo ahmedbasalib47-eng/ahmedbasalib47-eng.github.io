@@ -6,6 +6,8 @@ type: "Group of five"
 status: "Report"
 summary: "A 201-page group report on how buildings and roads are constructed."
 group: Construction
+reports:
+  - { title: "Group report", file: P03_Construction_Methods_Report.pdf, pages: 201 }
 ---
 ## What it covers
 - Site preparation and safety

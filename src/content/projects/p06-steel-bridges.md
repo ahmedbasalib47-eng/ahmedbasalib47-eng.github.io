@@ -7,6 +7,8 @@ role: Author
 status: "Study of public sources"
 summary: "A comparison of how a railway truss bridge and a suspension bridge carry loads."
 group: Study
+reports:
+  - { title: "Course report", file: P06_Steel_Bridges_Report.pdf, pages: 68 }
 ---
 ## Main findings
 - **Pangukan Railway Bridge:** a truss about 30 m long. Published sources report one hinge and one roller support.

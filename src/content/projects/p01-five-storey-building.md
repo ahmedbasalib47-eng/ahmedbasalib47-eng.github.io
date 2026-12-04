@@ -21,6 +21,8 @@ gallery:
   - { file: p01/rebar, title: "Typical reinforcement", tool: "Revit" }
   - { file: p01/sap, title: "Analysis frame", tool: "SAP2000 data" }
   - { file: p01/gantt, title: "Construction plan", tool: "Planning chart" }
+reports:
+  - { title: "Project report", file: P01_Five-Storey_Building_Report.pdf, pages: 73 }
 ---
 ## The problem
 Design a five-storey building for an assumed site in Yogyakarta, where earthquakes are a serious risk.

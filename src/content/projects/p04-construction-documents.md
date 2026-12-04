@@ -6,6 +6,8 @@ type: "Group of three"
 status: "Report, made-up case"
 summary: "A complete set of linked documents for a made-up three-storey office building."
 group: Construction
+reports:
+  - { title: "Group report", file: P04_Construction_Documents_Report.pdf, pages: 55 }
 ---
 ## What the group prepared
 - Request for Information and reply
