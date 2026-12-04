@@ -14,6 +14,8 @@ const here = (h: string) => p.startsWith(path(lang, h));
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content={description}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<script is:inline>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="canonical" href={site + p}>
 <meta property="og:type" content="website"><meta property="og:url" content={site + p}><meta property="og:site_name" content={u.name}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}>
@@ -30,6 +32,7 @@ const here = (h: string) => p.startsWith(path(lang, h));
   <a class="brand" href={path(lang, '/')}>{u.short}</a>
   <nav aria-label={u.menu}>{nav.map(([h, label]) => <a href={path(lang, h)} aria-current={here(h) ? 'page' : undefined}>{label}</a>)}</nav>
   <div class="lang" aria-label={u.languages}>{langs.map((l) => l === lang ? <b lang={l}>{langNames[l]}</b> : <a href={p.startsWith('/404') ? path(l, '/') : swap(p, l)} lang={l} hreflang={l}>{langNames[l]}</a>)}</div>
+<button type="button" class="theme" aria-label={u.project.theme} title={u.project.theme}><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap grid" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span>{n}</span>)}</div><slot /></main>
 <footer><div class="wrap foot">
@@ -38,5 +41,6 @@ const here = (h: string) => p.startsWith(path(lang, h));
   <div><b>{u.footer.contact}</b>{me.email && <a href={'mailto:' + me.email} dir="ltr">{me.email}</a>}{me.linkedin && <a href={me.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}{me.github && <a href={me.github} rel="me noopener" target="_blank">GitHub</a>}<a href={me.cv}>{u.nav.cv} (PDF)</a></div>
   <p class="copy">© 2026 {u.name}. {u.footer.rights}</p>
 </div></footer>
+<script is:inline>(function(){var b=document.querySelector('.theme');if(!b)return;var r=document.documentElement;var mq=matchMedia('(prefers-color-scheme: dark)');function cur(){return r.getAttribute('data-theme')||(mq.matches?'dark':'light')}function sync(){b.setAttribute('aria-pressed',String(cur()==='dark'))}sync();b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}sync()});mq.addEventListener&&mq.addEventListener('change',sync)})();</script>
 </body>
 </html>
