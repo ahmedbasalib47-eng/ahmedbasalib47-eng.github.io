@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { langs, langNames, dir, path, swap, t, type Lang } from '../i18n/ui';
+import { langs, langNames, dir, path, swap, t, type Lang } from '../i18n/ui'; import { site as me } from '../data/site';
 interface Props { title: string; lang: Lang; description?: string }
 const { title, lang } = Astro.props; const u = t(lang);
 const description = Astro.props.description ?? u.metaDescription;
@@ -32,6 +32,11 @@ const here = (h: string) => p.startsWith(path(lang, h));
   <div class="lang" aria-label={u.languages}>{langs.map((l) => l === lang ? <b lang={l}>{langNames[l]}</b> : <a href={p.startsWith('/404') ? path(l, '/') : swap(p, l)} lang={l} hreflang={l}>{langNames[l]}</a>)}</div>
 </div></header>
 <main id="main"><div class="wrap grid" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span>{n}</span>)}</div><slot /></main>
-<footer><div class="wrap"><span>{u.name}</span><span>{u.footerLine}</span></div></footer>
+<footer><div class="wrap foot">
+  <div><b>{u.name}</b><span>{u.footerLine}</span><span class="meta">{u.footer.updated}: {u.footer.updatedValue}</span></div>
+  <nav aria-label={u.footer.pages}><b>{u.footer.pages}</b>{nav.slice(0, 5).map(([h, label]) => <a href={path(lang, h)}>{label}</a>)}</nav>
+  <div><b>{u.footer.contact}</b>{me.email && <a href={'mailto:' + me.email} dir="ltr">{me.email}</a>}{me.linkedin && <a href={me.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}{me.github && <a href={me.github} rel="me noopener" target="_blank">GitHub</a>}<a href={me.cv}>{u.nav.cv} (PDF)</a></div>
+  <p class="copy">© 2026 {u.name}. {u.footer.rights}</p>
+</div></footer>
 </body>
 </html>

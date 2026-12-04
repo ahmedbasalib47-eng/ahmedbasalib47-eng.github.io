@@ -15,6 +15,7 @@ const en = {
   metaDescription: 'Civil Engineering student at Universitas Islam Indonesia. Projects, research, and experience.',
   skip: 'Skip to content', menu: 'Main', languages: 'Language',
   nav: { projects: 'Projects', research: 'Research', experience: 'Experience', credentials: 'Credentials', about: 'About', cv: 'CV', contact: 'Contact' },
+  footer: { pages: 'Pages', contact: 'Contact', updated: 'Updated', updatedValue: 'December 2026', rights: 'All rights reserved.' },
   sheet: 'Sheet',
   home: {
     title: 'Ahmed Basalib: Civil Engineering Student',
@@ -29,7 +30,7 @@ const en = {
     experience: 'Experience', allExperience: 'See all experience', credentials: 'Credentials', allCredentials: 'See all credentials',
   },
   projects: { title: 'Projects', lead: 'Design, construction, laboratory, and structural study projects.', register: 'Register', count: 'Projects', fields: 'Fields', filter: 'Filter projects', all: 'All', groups: { Design: 'Design', Construction: 'Construction', Laboratory: 'Laboratory', Study: 'Study' } as Record<string, string> },
-  project: { type: 'Type', date: 'Date', role: 'Role', software: 'Software', status: 'Status', drawings: 'Drawing set', charts: 'Charts and results', zoomHint: 'Select an image to open it and zoom in.', next: 'Next project', open: 'Open the', pages: 'pages', viewer: 'Image viewer', zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close', pdfNote: 'Reports are in English.' },
+  project: { filesNote: 'Original model files (AutoCAD, Revit, SAP2000) are available on request.', type: 'Type', date: 'Date', role: 'Role', software: 'Software', status: 'Status', drawings: 'Drawing set', charts: 'Charts and results', zoomHint: 'Select an image to open it and zoom in.', next: 'Next project', open: 'Open the', pages: 'pages', viewer: 'Image viewer', zoomIn: 'Zoom in', zoomOut: 'Zoom out', close: 'Close', pdfNote: 'Reports are in English.' },
   research: {
     title: 'Better standard homes, faster', meta: 'A research paper in progress on standard house design in Indonesia.',
     paperTitle: 'An AI-Driven Framework for the Standardization Phase of Construction Automation in Developing Countries’ Mass Housing Projects',
@@ -42,7 +43,7 @@ const en = {
     state: { done: 'Done', now: 'In progress', later: 'Not started' } as Record<string, string>,
   },
   experience: { title: 'Experience', lead: 'Student leadership and international volunteering.', roles: 'Roles', period: 'Period', periodValue: '2024 to 2026' },
-  credentials: { title: 'Credentials', lead: 'Awards, programs, language results, and courses.', count: 'Certificates', record: 'Record', cols: ['Title', 'Organization', 'Date', 'Length'], certificates: 'Certificates', hint: 'Select a certificate to open it.' },
+  credentials: { verify: 'Verify certificate', title: 'Credentials', lead: 'Awards, programs, language results, and courses.', count: 'Certificates', record: 'Record', cols: ['Title', 'Organization', 'Date', 'Length'], certificates: 'Certificates', hint: 'Select a certificate to open it.' },
   about: {
     title: 'About', lead: 'I am a third-year Civil Engineering student from Yemen. I study in the International Program at Universitas Islam Indonesia.',
     tb: [['Study', 'Bachelor of Civil Engineering'], ['Started', '2024'], ['Location', 'Yogyakarta, Indonesia']] as [string, string][],
@@ -59,7 +60,7 @@ const en = {
     projects: 'Projects', paper: 'Housing research paper, in progress', skills: 'Skills', experience: 'Experience', awards: 'Award and programs', languages: 'Languages',
     langLine: 'Arabic (native), English (B2, TOEFL ITP 557), Indonesian (beginner)',
   },
-  contact: { title: 'Contact', lead: 'Open to internships, research, scholarships, and exchange programs.', tb: [['Location', 'Yogyakarta, Indonesia']] as [string, string][], later: 'More contact links will be added soon.', email: 'Email', github: 'GitHub profile' },
+  contact: { emailNote: 'Email is the best way to reach me.', title: 'Contact', lead: 'Open to internships, research, scholarships, and exchange programs.', tb: [['Location', 'Yogyakarta, Indonesia']] as [string, string][], later: 'More contact links will be added soon.', email: 'Email', github: 'GitHub profile' },
   notFound: { title: 'Page not found', home: 'Go to the home page' },
 };
 
@@ -71,6 +72,7 @@ const id: Dict = {
   metaDescription: 'Mahasiswa Teknik Sipil di Universitas Islam Indonesia. Proyek, penelitian, dan pengalaman.',
   skip: 'Lewati ke konten', menu: 'Utama', languages: 'Bahasa',
   nav: { projects: 'Proyek', research: 'Penelitian', experience: 'Pengalaman', credentials: 'Sertifikat', about: 'Tentang', cv: 'CV', contact: 'Kontak' },
+  footer: { pages: 'Halaman', contact: 'Kontak', updated: 'Diperbarui', updatedValue: 'Desember 2026', rights: 'Hak cipta dilindungi.' },
   sheet: 'Lembar',
   home: {
     title: 'Ahmed Basalib: Mahasiswa Teknik Sipil',
@@ -85,7 +87,7 @@ const id: Dict = {
     experience: 'Pengalaman', allExperience: 'Lihat semua pengalaman', credentials: 'Sertifikat', allCredentials: 'Lihat semua sertifikat',
   },
   projects: { title: 'Proyek', lead: 'Proyek perancangan, konstruksi, laboratorium, dan kajian struktur.', register: 'Daftar', count: 'Proyek', fields: 'Bidang', filter: 'Saring proyek', all: 'Semua', groups: { Design: 'Perancangan', Construction: 'Konstruksi', Laboratory: 'Laboratorium', Study: 'Kajian' } },
-  project: { type: 'Jenis', date: 'Tanggal', role: 'Peran', software: 'Perangkat lunak', status: 'Status', drawings: 'Set gambar', charts: 'Grafik dan hasil', zoomHint: 'Pilih gambar untuk membuka dan memperbesarnya.', next: 'Proyek berikutnya', open: 'Buka', pages: 'halaman', viewer: 'Penampil gambar', zoomIn: 'Perbesar', zoomOut: 'Perkecil', close: 'Tutup', pdfNote: 'Laporan tersedia dalam bahasa Inggris.' },
+  project: { filesNote: 'Berkas model asli (AutoCAD, Revit, SAP2000) tersedia atas permintaan.', type: 'Jenis', date: 'Tanggal', role: 'Peran', software: 'Perangkat lunak', status: 'Status', drawings: 'Set gambar', charts: 'Grafik dan hasil', zoomHint: 'Pilih gambar untuk membuka dan memperbesarnya.', next: 'Proyek berikutnya', open: 'Buka', pages: 'halaman', viewer: 'Penampil gambar', zoomIn: 'Perbesar', zoomOut: 'Perkecil', close: 'Tutup', pdfNote: 'Laporan tersedia dalam bahasa Inggris.' },
   research: {
     title: 'Rumah standar yang lebih baik, lebih cepat', meta: 'Makalah penelitian yang sedang berjalan tentang desain rumah standar di Indonesia.',
     paperTitle: 'An AI-Driven Framework for the Standardization Phase of Construction Automation in Developing Countries’ Mass Housing Projects',
@@ -98,7 +100,7 @@ const id: Dict = {
     state: { done: 'Selesai', now: 'Sedang berjalan', later: 'Belum dimulai' },
   },
   experience: { title: 'Pengalaman', lead: 'Kepemimpinan mahasiswa dan kegiatan relawan internasional.', roles: 'Peran', period: 'Periode', periodValue: '2024 sampai 2026' },
-  credentials: { title: 'Sertifikat', lead: 'Penghargaan, program, hasil tes bahasa, dan kursus.', count: 'Sertifikat', record: 'Daftar', cols: ['Judul', 'Penyelenggara', 'Tanggal', 'Durasi'], certificates: 'Sertifikat', hint: 'Pilih sertifikat untuk membukanya.' },
+  credentials: { verify: 'Verifikasi sertifikat', title: 'Sertifikat', lead: 'Penghargaan, program, hasil tes bahasa, dan kursus.', count: 'Sertifikat', record: 'Daftar', cols: ['Judul', 'Penyelenggara', 'Tanggal', 'Durasi'], certificates: 'Sertifikat', hint: 'Pilih sertifikat untuk membukanya.' },
   about: {
     title: 'Tentang', lead: 'Saya mahasiswa Teknik Sipil tahun ketiga asal Yaman. Saya berkuliah di Program Internasional Universitas Islam Indonesia.',
     tb: [['Studi', 'Sarjana Teknik Sipil'], ['Mulai', '2024'], ['Lokasi', 'Yogyakarta, Indonesia']],
@@ -115,7 +117,7 @@ const id: Dict = {
     projects: 'Proyek', paper: 'Makalah penelitian tentang hunian, sedang berjalan', skills: 'Keterampilan', experience: 'Pengalaman', awards: 'Penghargaan dan program', languages: 'Bahasa',
     langLine: 'Arab (bahasa ibu), Inggris (B2, TOEFL ITP 557), Indonesia (pemula)',
   },
-  contact: { title: 'Kontak', lead: 'Terbuka untuk magang, penelitian, beasiswa, dan program pertukaran.', tb: [['Lokasi', 'Yogyakarta, Indonesia']], later: 'Tautan kontak lainnya akan segera ditambahkan.', email: 'Email', github: 'Profil GitHub' },
+  contact: { emailNote: 'Email adalah cara terbaik untuk menghubungi saya.', title: 'Kontak', lead: 'Terbuka untuk magang, penelitian, beasiswa, dan program pertukaran.', tb: [['Lokasi', 'Yogyakarta, Indonesia']], later: 'Tautan kontak lainnya akan segera ditambahkan.', email: 'Email', github: 'Profil GitHub' },
   notFound: { title: 'Halaman tidak ditemukan', home: 'Kembali ke beranda' },
 };
 
@@ -125,6 +127,7 @@ const ar: Dict = {
   metaDescription: 'طالب هندسة مدنية في الجامعة الإسلامية الإندونيسية. المشاريع والبحث والخبرات.',
   skip: 'انتقل إلى المحتوى', menu: 'القائمة الرئيسية', languages: 'اللغة',
   nav: { projects: 'المشاريع', research: 'البحث', experience: 'الخبرات', credentials: 'الشهادات', about: 'نبذة عني', cv: 'السيرة الذاتية', contact: 'التواصل' },
+  footer: { pages: 'الصفحات', contact: 'التواصل', updated: 'آخر تحديث', updatedValue: 'ديسمبر 2026', rights: 'جميع الحقوق محفوظة.' },
   sheet: 'اللوحة',
   home: {
     title: 'أحمد باصليب: طالب هندسة مدنية',
@@ -139,7 +142,7 @@ const ar: Dict = {
     experience: 'الخبرات', allExperience: 'عرض جميع الخبرات', credentials: 'الشهادات', allCredentials: 'عرض جميع الشهادات',
   },
   projects: { title: 'المشاريع', lead: 'مشاريع في التصميم والتنفيذ والمختبرات ودراسة المنشآت.', register: 'السجل', count: 'المشاريع', fields: 'المجالات', filter: 'تصفية المشاريع', all: 'الكل', groups: { Design: 'التصميم', Construction: 'التنفيذ', Laboratory: 'المختبر', Study: 'دراسة' } },
-  project: { type: 'النوع', date: 'التاريخ', role: 'الدور', software: 'البرامج', status: 'الحالة', drawings: 'مجموعة اللوحات', charts: 'الرسوم البيانية والنتائج', zoomHint: 'اختر صورة لفتحها وتكبيرها.', next: 'المشروع التالي', open: 'افتح', pages: 'صفحة', viewer: 'عارض الصور', zoomIn: 'تكبير', zoomOut: 'تصغير', close: 'إغلاق', pdfNote: 'التقارير باللغة الإنجليزية.' },
+  project: { filesNote: 'ملفات النماذج الأصلية (AutoCAD وRevit وSAP2000) متاحة عند الطلب.', type: 'النوع', date: 'التاريخ', role: 'الدور', software: 'البرامج', status: 'الحالة', drawings: 'مجموعة اللوحات', charts: 'الرسوم البيانية والنتائج', zoomHint: 'اختر صورة لفتحها وتكبيرها.', next: 'المشروع التالي', open: 'افتح', pages: 'صفحة', viewer: 'عارض الصور', zoomIn: 'تكبير', zoomOut: 'تصغير', close: 'إغلاق', pdfNote: 'التقارير باللغة الإنجليزية.' },
   research: {
     title: 'مساكن نموذجية أفضل وأسرع', meta: 'ورقة بحثية قيد الإعداد عن التصاميم النموذجية للمساكن في إندونيسيا.',
     paperTitle: 'An AI-Driven Framework for the Standardization Phase of Construction Automation in Developing Countries’ Mass Housing Projects',
@@ -152,7 +155,7 @@ const ar: Dict = {
     state: { done: 'منجز', now: 'قيد التنفيذ', later: 'لم يبدأ' },
   },
   experience: { title: 'الخبرات', lead: 'القيادة الطلابية والتطوع الدولي.', roles: 'الأدوار', period: 'الفترة', periodValue: 'من 2024 إلى 2026' },
-  credentials: { title: 'الشهادات', lead: 'الجوائز والبرامج ونتائج اللغة والدورات.', count: 'الشهادات', record: 'السجل', cols: ['العنوان', 'الجهة', 'التاريخ', 'المدة'], certificates: 'صور الشهادات', hint: 'اختر شهادة لفتحها.' },
+  credentials: { verify: 'التحقق من الشهادة', title: 'الشهادات', lead: 'الجوائز والبرامج ونتائج اللغة والدورات.', count: 'الشهادات', record: 'السجل', cols: ['العنوان', 'الجهة', 'التاريخ', 'المدة'], certificates: 'صور الشهادات', hint: 'اختر شهادة لفتحها.' },
   about: {
     title: 'نبذة عني', lead: 'أنا طالب في السنة الثالثة بقسم الهندسة المدنية، من اليمن، أدرس في البرنامج الدولي بالجامعة الإسلامية الإندونيسية.',
     tb: [['الدراسة', 'بكالوريوس الهندسة المدنية'], ['البداية', '2024'], ['الموقع', 'يوجياكارتا، إندونيسيا']],
@@ -169,7 +172,7 @@ const ar: Dict = {
     projects: 'المشاريع', paper: 'ورقة بحثية عن المساكن، قيد الإعداد', skills: 'المهارات', experience: 'الخبرات', awards: 'الجائزة والبرامج', languages: 'اللغات',
     langLine: 'العربية (اللغة الأم)، الإنجليزية (B2، TOEFL ITP بدرجة 557)، الإندونيسية (مبتدئ)',
   },
-  contact: { title: 'التواصل', lead: 'متاح لفرص التدريب والبحث والمنح الدراسية وبرامج التبادل.', tb: [['الموقع', 'يوجياكارتا، إندونيسيا']], later: 'ستُضاف روابط تواصل أخرى قريبًا.', email: 'البريد الإلكتروني', github: 'حساب GitHub' },
+  contact: { emailNote: 'البريد الإلكتروني هو أفضل وسيلة للتواصل معي.', title: 'التواصل', lead: 'متاح لفرص التدريب والبحث والمنح الدراسية وبرامج التبادل.', tb: [['الموقع', 'يوجياكارتا، إندونيسيا']], later: 'ستُضاف روابط تواصل أخرى قريبًا.', email: 'البريد الإلكتروني', github: 'حساب GitHub' },
   notFound: { title: 'الصفحة غير موجودة', home: 'العودة إلى الصفحة الرئيسية' },
 };
 

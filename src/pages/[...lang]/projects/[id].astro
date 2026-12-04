@@ -13,7 +13,7 @@ const rows: [string, string][] = [[L.type, d.type], [L.date, d.date]]; if (d.rol
 ---
 <Base title={`${d.title}: ${u.short}`} description={d.summary} lang={lang}>
 <Head title={d.title} lead={d.summary} no={d.code} code={d.code} rows={rows} label={u.sheet} />
-{d.reports.length > 0 && <div class="wrap reports">{d.reports.map((r: any) => <a class="report" href={`/reports/${r.file}`} target="_blank" rel="noopener"><span class="code">PDF</span><span><b>{L.open} {lang === "en" ? r.title.toLowerCase() : r.title}</b><br />{r.pages} {L.pages}{lang === 'ar' ? '، ' : ', '}{mb(r.file)} {lang === 'ar' ? 'ميغابايت' : 'MB'}</span></a>)}{lang !== 'en' && <p class="meta pdfnote">{L.pdfNote}</p>}</div>}
+{d.reports.length > 0 && <div class="wrap reports">{d.reports.map((r: any) => <a class="report" href={`/reports/${r.file}`} target="_blank" rel="noopener"><span class="code">PDF</span><span><b>{L.open} {lang === "en" ? r.title.toLowerCase() : r.title}</b><br />{r.pages} {L.pages}{lang === 'ar' ? '، ' : ', '}{mb(r.file)} {lang === 'ar' ? 'ميغابايت' : 'MB'}</span></a>)}{lang !== 'en' && <p class="meta pdfnote">{L.pdfNote}</p>}{d.group === 'Design' && <p class="meta pdfnote">{L.filesNote}</p>}</div>}
 {d.cover && <div class="wrap"><figure class="wide"><Image src={img(d.cover)} alt={d.title} widths={[480, 900, 1400]} sizes="94vw" loading="eager" /></figure></div>}
 {d.gallery.length > 0 && <section class="plain"><div class="wrap"><div class="head"><h2>{d.group === 'Design' ? L.drawings : L.charts}</h2><p>{L.zoomHint}</p></div><Viewer items={d.gallery} labels={L} /></div></section>}
 <section><div class="wrap prose"><Content /></div></section>

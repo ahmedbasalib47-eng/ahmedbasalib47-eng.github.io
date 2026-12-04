@@ -7,5 +7,5 @@ const links = [[c.email, site.email && `mailto:${site.email}`, site.email], ['Li
 ---
 <Base title={`${c.title}: ${u.short}`} lang={lang}>
 <Head title={c.title} lead={c.lead} no="G-003" label={u.sheet} rows={c.tb} />
-<section><div class="wrap"><ul>{links.map((x) => <li>{x[0]}: <a href={x[1]} dir="ltr">{x[2]}</a></li>)}</ul><p class="meta">{c.later}</p></div></section>
+<section><div class="wrap"><ul>{links.map((x) => <li>{x[0]}: <a href={x[1]} dir="ltr">{x[2]}</a></li>)}</ul><p class="meta">{c.emailNote}</p>{!site.linkedin && <p class="meta">{c.later}</p>}</div></section>
 </Base>

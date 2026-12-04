@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 export type T = Record<Lang, string>;
 export const tx = (v: T | string | undefined, l: Lang) => (v === undefined ? '' : typeof v === 'string' ? v : v[l]);
 
-export const site = { email: '', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
+export const site = { email: 'ahmedbasalib47@gmail.com', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
 
 export const experience: { role: T; org: T; date: T; note?: T }[] = [
   { role: { en: 'Student Ambassador, Civil Engineering', id: 'Duta Mahasiswa, Teknik Sipil', ar: 'سفير طلابي لقسم الهندسة المدنية' },
@@ -34,14 +34,14 @@ const G: Record<string, T> = {
 };
 const UII: T = { en: 'UII', id: 'UII', ar: 'الجامعة الإسلامية الإندونيسية' };
 const DCE: T = { en: 'Department of Civil Engineering, UII', id: 'Program Studi Teknik Sipil, UII', ar: 'قسم الهندسة المدنية، الجامعة الإسلامية الإندونيسية' };
-export const credentials: { group: T; title: string; org: T; date: T; note?: T; img: string }[] = [
+export const credentials: { group: T; title: string; org: T; date: T; note?: T; img: string; verify?: string }[] = [
   { group: G.award, title: 'Best Project-Based Presentation', org: DCE, date: { en: '25–29 August 2025', id: '25–29 Agustus 2025', ar: '25–29 أغسطس 2025' }, img: 'award-geoadventures' },
   { group: G.programs, title: 'GeoAdventures: Bridging Nature and Resilience', org: DCE, date: { en: '25–29 August 2025', id: '25–29 Agustus 2025', ar: '25–29 أغسطس 2025' }, note: { en: '90 hours', id: '90 jam', ar: '90 ساعة' }, img: 'geoadventures' },
   { group: G.programs, title: 'ASEAN Student Mobility 2026', org: UII, date: { en: '11–20 August 2026', id: '11–20 Agustus 2026', ar: '11–20 أغسطس 2026' }, note: { en: '180 hours', id: '180 jam', ar: '180 ساعة' }, img: 'asean-mobility' },
   { group: G.programs, title: 'UII-UMK-RUAS Nusantara Joint Architecture Design Studio', org: UII, date: { en: '10–12 November 2026', id: '10–12 November 2026', ar: '10–12 نوفمبر 2026' }, img: 'nusantara-studio' },
   { group: G.programs, title: 'FACE-IT: AI+X', org: { en: 'Universitas Brawijaya', id: 'Universitas Brawijaya', ar: 'جامعة براويجايا' }, date: { en: '15 September–21 November 2025', id: '15 September–21 November 2025', ar: '15 سبتمبر–21 نوفمبر 2025' }, img: 'face-it' },
   { group: G.lang, title: 'TOEFL ITP: 557, Silver (B2)', org: { en: 'ETS, through CILACS UII', id: 'ETS, melalui CILACS UII', ar: 'ETS، عبر مركز CILACS بالجامعة' }, date: { en: '12 May 2026', id: '12 Mei 2026', ar: '12 مايو 2026' }, img: 'toefl-itp' },
-  { group: G.lang, title: 'What is Data Science?', org: { en: 'IBM and Coursera', id: 'IBM dan Coursera', ar: 'IBM وCoursera' }, date: { en: '27 November 2024', id: '27 November 2024', ar: '27 نوفمبر 2024' }, img: 'data-science' },
+  { group: G.lang, title: 'What is Data Science?', org: { en: 'IBM and Coursera', id: 'IBM dan Coursera', ar: 'IBM وCoursera' }, date: { en: '27 November 2024', id: '27 November 2024', ar: '27 نوفمبر 2024' }, img: 'data-science', verify: 'https://www.coursera.org/verify/ENZL093TZSJU' },
   { group: G.other, title: 'Career Track Workshop', org: UII, date: { en: '6 June 2026', id: '6 Juni 2026', ar: '6 يونيو 2026' }, note: { en: '180 minutes', id: '180 menit', ar: '180 دقيقة' }, img: 'career-track' },
   { group: G.other, title: 'Entrepreneurship Track Workshop', org: UII, date: { en: '9 June 2026', id: '9 Juni 2026', ar: '9 يونيو 2026' }, note: { en: '235 minutes', id: '235 menit', ar: '235 دقيقة' }, img: 'entrepreneurship' },
   { group: G.other, title: 'NUNI International Seminar #8', org: { en: 'NUNI', id: 'NUNI', ar: 'شبكة NUNI' }, date: { en: '28 November 2024', id: '28 November 2024', ar: '28 نوفمبر 2024' }, img: 'nuni' },
