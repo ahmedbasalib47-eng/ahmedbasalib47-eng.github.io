@@ -6,7 +6,10 @@ export const tx = (v: T | string | undefined, l: Lang) => (v === undefined ? '' 
 
 export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
 
-export const experience: { role: T; org: T; date: T; note?: T; img: string }[] = [
+export const experience: { role: T; org: T; date: T; note?: T; img?: string }[] = [
+  { role: { en: 'Head of Social Committee', id: 'Ketua Komite Sosial', ar: 'مسؤول اللجنة الاجتماعية' },
+    org: { en: 'Yemeni Students Union in Indonesia', id: 'Persatuan Pelajar Yaman di Indonesia', ar: 'الاتحاد العام للطلاب اليمنيين في إندونيسيا' }, date: { en: '2025–2026', id: '2025–2026', ar: '2025–2026' },
+    note: { en: "Named in the committee's quarterly reports", id: 'Tercantum dalam laporan triwulan komite', ar: 'مذكور في التقارير الربعية للجنة' } },
   { role: { en: 'Student Ambassador, Civil Engineering', id: 'Duta Mahasiswa, Teknik Sipil', ar: 'سفير طلابي لقسم الهندسة المدنية' },
     org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2025–2026', id: '2025–2026', ar: '2025–2026' }, img: 'exp-ambassador' },
   { role: { en: 'Member, Event Division', id: 'Anggota Divisi Acara', ar: 'عضو قسم الفعاليات' },

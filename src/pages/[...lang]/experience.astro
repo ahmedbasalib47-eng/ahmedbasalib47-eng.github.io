@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Viewer from '../../components/Viewer.astro';
 import { experience, tx } from '../../data/site'; import { t, staticLangPaths, type Lang } from '../../i18n/ui';
 export const getStaticPaths = staticLangPaths;
-const lang = Astro.props.lang as Lang; const u = t(lang); const e = u.experience;
+const lang = Astro.props.lang as Lang; const u = t(lang); const e = u.experience; const withCert = experience.filter((x) => x.img);
 ---
 <Base title={`${e.title}: ${u.short}`} lang={lang}>
-<Head title={e.title} lead={e.lead} no="E-001" label={u.sheet} rows={[[e.roles, String(experience.length)], [e.certs, String(experience.length)], [e.period, e.periodValue]]} />
-<section><div class="wrap">{experience.map((x) => <div class="row"><span class="meta">{tx(x.date, lang)}</span><span><b>{tx(x.role, lang)}</b><br />{tx(x.org, lang)}</span><span class="meta">{tx(x.note, lang)}{x.note && <br />}<a href="#certs">{e.cert}</a></span></div>)}</div></section>
-<section class="band" id="certs"><div class="wrap"><div class="head"><h2>{e.certs}</h2><p>{e.certHint}</p></div><Viewer items={experience.map((x) => ({ file: 'certs/' + x.img, title: tx(x.role, lang), tool: tx(x.org, lang) }))} labels={u.project} /></div></section>
+<Head title={e.title} lead={e.lead} no="E-001" label={u.sheet} rows={[[e.roles, String(experience.length)], [e.certs, String(withCert.length)], [e.period, e.periodValue]]} />
+<section><div class="wrap">{experience.map((x) => <div class="row"><span class="meta">{tx(x.date, lang)}</span><span><b>{tx(x.role, lang)}</b><br />{tx(x.org, lang)}</span><span class="meta">{tx(x.note, lang)}{x.note && x.img && <br />}{x.img && <a href="#certs">{e.cert}</a>}</span></div>)}</div></section>
+<section class="band" id="certs"><div class="wrap"><div class="head"><h2>{e.certs}</h2><p>{e.certHint}</p></div><Viewer items={withCert.map((x) => ({ file: 'certs/' + x.img, title: tx(x.role, lang), tool: tx(x.org, lang) }))} labels={u.project} /></div></section>
 </Base>

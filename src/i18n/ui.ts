@@ -42,7 +42,7 @@ const en = {
     steps: [['Proposal', 'done'], ['Literature review', 'done'], ['First working model', 'done'], ['First manuscript draft', 'done'], ['Human and expert checks', 'now'], ['Submission', 'later']] as [string, string][],
     state: { done: 'Done', now: 'In progress', later: 'Not started' } as Record<string, string>,
   },
-  experience: { title: 'Experience', certs: 'Certificates', certHint: 'Each role has a certificate. Select one to open it and zoom in.', cert: 'Certificate', lead: 'Student leadership and international volunteering.', roles: 'Roles', period: 'Period', periodValue: '2024 to 2026' },
+  experience: { title: 'Experience', certs: 'Certificates', certHint: 'Certificates for the roles above. Select one to open it and zoom in.', cert: 'Certificate', lead: 'Student leadership and international volunteering.', roles: 'Roles', period: 'Period', periodValue: '2024 to 2026' },
   credentials: { verify: 'Verify certificate', title: 'Credentials', lead: 'Awards, programs, language results, and courses.', count: 'Certificates', record: 'Record', cols: ['Title', 'Organization', 'Date', 'Length'], certificates: 'Certificates', hint: 'Select a certificate to open it.' },
   about: {
     title: 'About', lead: 'I am a third-year international Civil Engineering student in the International Program at Universitas Islam Indonesia.',
@@ -99,7 +99,7 @@ const id: Dict = {
     steps: [['Proposal', 'done'], ['Kajian pustaka', 'done'], ['Model kerja pertama', 'done'], ['Draf naskah pertama', 'done'], ['Pemeriksaan oleh manusia dan pakar', 'now'], ['Pengajuan', 'later']],
     state: { done: 'Selesai', now: 'Sedang berjalan', later: 'Belum dimulai' },
   },
-  experience: { title: 'Pengalaman', certs: 'Sertifikat', certHint: 'Setiap peran memiliki sertifikat. Pilih salah satu untuk membuka dan memperbesarnya.', cert: 'Sertifikat', lead: 'Kepemimpinan mahasiswa dan kegiatan relawan internasional.', roles: 'Peran', period: 'Periode', periodValue: '2024 sampai 2026' },
+  experience: { title: 'Pengalaman', certs: 'Sertifikat', certHint: 'Sertifikat untuk peran di atas. Pilih salah satu untuk membuka dan memperbesarnya.', cert: 'Sertifikat', lead: 'Kepemimpinan mahasiswa dan kegiatan relawan internasional.', roles: 'Peran', period: 'Periode', periodValue: '2024 sampai 2026' },
   credentials: { verify: 'Verifikasi sertifikat', title: 'Sertifikat', lead: 'Penghargaan, program, hasil tes bahasa, dan kursus.', count: 'Sertifikat', record: 'Daftar', cols: ['Judul', 'Penyelenggara', 'Tanggal', 'Durasi'], certificates: 'Sertifikat', hint: 'Pilih sertifikat untuk membukanya.' },
   about: {
     title: 'Tentang', lead: 'Saya mahasiswa internasional Teknik Sipil tahun ketiga di Program Internasional Universitas Islam Indonesia.',
@@ -154,7 +154,7 @@ const ar: Dict = {
     steps: [['المقترح', 'done'], ['مراجعة الأدبيات', 'done'], ['النموذج العملي الأول', 'done'], ['المسودة الأولى للورقة', 'done'], ['مراجعة بشرية ومراجعة الخبراء', 'now'], ['التقديم للنشر', 'later']],
     state: { done: 'منجز', now: 'قيد التنفيذ', later: 'لم يبدأ' },
   },
-  experience: { title: 'الخبرات', certs: 'الشهادات', certHint: 'لكل دور شهادة. اختر شهادة لفتحها وتكبيرها.', cert: 'الشهادة', lead: 'القيادة الطلابية والتطوع الدولي.', roles: 'الأدوار', period: 'الفترة', periodValue: 'من 2024 إلى 2026' },
+  experience: { title: 'الخبرات', certs: 'الشهادات', certHint: 'شهادات الأدوار المذكورة أعلاه. اختر شهادة لفتحها وتكبيرها.', cert: 'الشهادة', lead: 'القيادة الطلابية والتطوع الدولي.', roles: 'الأدوار', period: 'الفترة', periodValue: 'من 2024 إلى 2026' },
   credentials: { verify: 'التحقق من الشهادة', title: 'الشهادات', lead: 'الجوائز والبرامج ونتائج اللغة والدورات.', count: 'الشهادات', record: 'السجل', cols: ['العنوان', 'الجهة', 'التاريخ', 'المدة'], certificates: 'صور الشهادات', hint: 'اختر شهادة لفتحها.' },
   about: {
     title: 'نبذة عني', lead: 'أنا طالب دولي في السنة الثالثة بقسم الهندسة المدنية، أدرس في البرنامج الدولي بالجامعة الإسلامية الإندونيسية.',
