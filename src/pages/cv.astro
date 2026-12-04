@@ -1,6 +1,0 @@
----
-import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { site, skills, experience, credentials } from '../data/site';
----
-<Base title="CV: Ahmed Basalib"><Head title="CV" lead="Civil Engineering student seeking internships and research opportunities." no="CV" rows={[['Name', site.name],['Location','Yogyakarta, Indonesia']]} />
-<section><div class="wrap"><p>{site.cv ? <a class="btn" href={site.cv}>Download CV (PDF)</a> : 'A PDF version is being prepared.'}</p></div></section>
-<section><div class="wrap two"><div><h2>Education</h2><p><b>Universitas Islam Indonesia</b><br />Bachelor of Civil Engineering, International Program<br />2024 to present</p><h2>Projects</h2><ul><li><a href="/projects/p01-five-storey-building/">Five-Storey Mixed-Use Building</a></li><li><a href="/projects/p02-tropical-villa/">Modern Tropical Villa</a></li><li><a href="/research/">Housing research paper, in progress</a></li></ul><h2>Skills</h2><p>{skills.map(s => s.items).join(', ')}</p></div><div><h2>Experience</h2><ul>{experience.map(e => <li><b>{e.role}</b><br />{e.org}, {e.date}</li>)}</ul><h2>Award and programs</h2><ul>{credentials.slice(0,5).map(c => <li>{c.title}, {c.date}</li>)}</ul><h2>Languages</h2><p>Arabic (native), English (B2, TOEFL ITP 557), Indonesian (beginner)</p></div></div></section></Base>

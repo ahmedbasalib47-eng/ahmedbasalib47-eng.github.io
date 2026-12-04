@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro';
+import { site, skills, experience, credentials, tx } from '../../data/site'; import { projectsIn, slugOf } from '../../data/projects'; import { path, t, staticLangPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.props.lang as Lang; const u = t(lang); const c = u.cv;
+const ps = (await projectsIn(lang)).filter((p) => p.data.featured);
+---
+<Base title={`${c.title}: ${u.short}`} lang={lang}>
+<Head title={c.title} lead={c.lead} no="CV" label={u.sheet} rows={[...c.tb]} />
+<section><div class="wrap">{site.cv ? <p class="btns"><a class="btn" href={site.cv}>{c.download}</a>{lang !== 'en' && <span class="meta">{c.pdfNote}</span>}</p> : <p>{c.preparing}</p>}</div></section>
+<section><div class="wrap two"><div><h2>{c.education}</h2><p><b>{c.eduText[0]}</b><br />{c.eduText[1]}<br />{c.eduText[2]}</p><h2>{c.projects}</h2><ul>{ps.map((p) => <li><a href={path(lang, `/projects/${slugOf(p)}/`)}>{p.data.title}</a></li>)}<li><a href={path(lang, '/research/')}>{c.paper}</a></li></ul><h2>{c.skills}</h2><p>{skills.map((s) => tx(s.items, lang)).join(', ')}</p></div><div><h2>{c.experience}</h2><ul>{experience.map((e) => <li><b>{tx(e.role, lang)}</b><br />{tx(e.org, lang)}, {tx(e.date, lang)}</li>)}</ul><h2>{c.awards}</h2><ul>{credentials.slice(0, 5).map((x) => <li><span lang="en">{x.title}</span>, {tx(x.date, lang)}</li>)}</ul><h2>{c.languages}</h2><p>{c.langLine}</p></div></div></section>
+</Base>

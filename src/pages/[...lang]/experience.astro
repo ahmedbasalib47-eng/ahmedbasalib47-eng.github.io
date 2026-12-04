@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro';
+import { experience, tx } from '../../data/site'; import { t, staticLangPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.props.lang as Lang; const u = t(lang); const e = u.experience;
+---
+<Base title={`${e.title}: ${u.short}`} lang={lang}>
+<Head title={e.title} lead={e.lead} no="E-001" label={u.sheet} rows={[[e.roles, String(experience.length)], [e.period, e.periodValue]]} />
+<section><div class="wrap">{experience.map((x) => <div class="row"><span class="meta">{tx(x.date, lang)}</span><span><b>{tx(x.role, lang)}</b><br />{tx(x.org, lang)}</span><span class="meta">{tx(x.note, lang)}</span></div>)}</div></section>
+</Base>

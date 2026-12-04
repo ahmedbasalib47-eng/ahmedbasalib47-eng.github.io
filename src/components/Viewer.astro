@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets'; import { img } from '../data/images';
-interface Props { items: { file: string; title: string; tool: string }[] }
-const { items } = Astro.props;
+interface Props { items: { file: string; title: string; tool: string }[]; labels: { viewer: string; zoomIn: string; zoomOut: string; close: string } }
+const { items, labels } = Astro.props;
 ---
-<div class="sheets">{items.map(s => { const m = img(s.file); return <button type="button" class="sheet" data-t={s.title} data-f={m.src}><Image src={m} alt={s.title} widths={[360,720]} sizes="(max-width:520px) 92vw, (max-width:820px) 46vw, 380px" /><span><b>{s.title}</b><br />{s.tool}</span></button>; })}</div>
-<dialog class="viewer" aria-label="Image viewer"><div class="bar"><b class="vt"></b><button type="button" class="zo" aria-label="Zoom out">−</button><button type="button" class="zi" aria-label="Zoom in">+</button><button type="button" class="cl">Close</button></div><div class="view" tabindex="0"><img class="vi" alt=""></div></dialog>
+<div class="sheets">{items.map((s) => { const m = img(s.file); return <button type="button" class="sheet" data-t={s.title} data-f={m.src}><Image src={m} alt={s.title} widths={[360, 720]} sizes="(max-width:520px) 92vw, (max-width:820px) 46vw, 380px" /><span><b>{s.title}</b><br />{s.tool}</span></button>; })}</div>
+<dialog class="viewer" aria-label={labels.viewer}><div class="bar"><b class="vt"></b><button type="button" class="zo" aria-label={labels.zoomOut}>−</button><button type="button" class="zi" aria-label={labels.zoomIn}>+</button><button type="button" class="cl">{labels.close}</button></div><div class="view" tabindex="0"><img class="vi" alt=""></div></dialog>
 <script>
 const d = document.querySelector<HTMLDialogElement>('dialog.viewer');
 if (d) { const i = d.querySelector<HTMLImageElement>('.vi')!, t = d.querySelector('.vt')!; let z = 100; const s = () => { i.style.width = z + '%'; };
-document.querySelectorAll<HTMLButtonElement>('.sheet').forEach(b => b.addEventListener('click', () => { i.src = b.dataset.f!; i.alt = b.dataset.t!; t.textContent = b.dataset.t!; z = innerWidth < 600 ? 180 : 100; s(); d.showModal(); d.querySelector('.view')!.scrollTo(0, 0); }));
+document.querySelectorAll<HTMLButtonElement>('.sheet').forEach((b) => b.addEventListener('click', () => { i.src = b.dataset.f!; i.alt = b.dataset.t!; t.textContent = b.dataset.t!; z = innerWidth < 600 ? 180 : 100; s(); d.showModal(); d.querySelector('.view')!.scrollTo(0, 0); }));
 d.querySelector('.zi')!.addEventListener('click', () => { z = Math.min(400, z + 50); s(); }); d.querySelector('.zo')!.addEventListener('click', () => { z = Math.max(50, z - 50); s(); }); d.querySelector('.cl')!.addEventListener('click', () => d.close()); }
 </script>

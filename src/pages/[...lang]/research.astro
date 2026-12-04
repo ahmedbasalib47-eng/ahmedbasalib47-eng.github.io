@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro';
+import { t, staticLangPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.props.lang as Lang; const u = t(lang); const r = u.research;
+---
+<Base title={`${u.nav.research}: ${u.short}`} description={r.meta} lang={lang}>
+<Head title={r.title} code="R01" no="R01" lead={r.paperTitle} rows={r.tb} label={u.sheet} />
+<section><div class="wrap two"><div><h2>{r.problem}</h2><p class="lead">{r.problemText}</p></div><div><h2>{r.question}</h2><p class="lead">{r.questionText}</p><p>{r.questionNote}</p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>{r.tools}</h2></div><ul class="flow">{r.toolList.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div></section>
+<section><div class="wrap two"><div><h2>{r.progress}</h2><p>{r.progressNote}</p></div><ul class="prog">{r.steps.map(([a, s]) => <li>{a} <span class={s === 'done' ? 'done' : ''}>{r.state[s]}</span></li>)}</ul></div></section>
+</Base>

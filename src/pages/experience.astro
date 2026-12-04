@@ -1,5 +1,0 @@
----
-import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { experience } from '../data/site';
----
-<Base title="Experience: Ahmed Basalib"><Head title="Experience" lead="Student leadership and international volunteering." no="E-001" rows={[['Roles', String(experience.length)],['Period','2024 to 2026']]} />
-<section><div class="wrap">{experience.map(e => <div class="row"><span class="meta">{e.date}</span><span><b>{e.role}</b><br />{e.org}</span><span class="meta">{e.note}</span></div>)}</div></section></Base>

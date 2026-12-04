@@ -1,10 +1,32 @@
 ---
-import '../styles/global.css'; import { site } from '../data/site';
-interface Props { title: string; description?: string }
-const { title, description = 'Civil Engineering student at Universitas Islam Indonesia. Projects, research, and experience.' } = Astro.props;
-const p = Astro.url.pathname; const nav = [['/projects/','Projects'],['/research/','Research'],['/experience/','Experience'],['/credentials/','Credentials'],['/about/','About'],['/cv/','CV'],['/contact/','Contact']];
+import '../styles/global.css';
+import { langs, langNames, dir, path, swap, t, type Lang } from '../i18n/ui';
+interface Props { title: string; lang: Lang; description?: string }
+const { title, lang } = Astro.props; const u = t(lang);
+const description = Astro.props.description ?? u.metaDescription;
+const p = Astro.url.pathname; const site = Astro.site?.origin ?? '';
+const nav: [string, string][] = [['/projects/', u.nav.projects], ['/research/', u.nav.research], ['/experience/', u.nav.experience], ['/credentials/', u.nav.credentials], ['/about/', u.nav.about], ['/cv/', u.nav.cv], ['/contact/', u.nav.contact]];
+const here = (h: string) => p.startsWith(path(lang, h));
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content={title}><meta property="og:description" content={description}></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/">{site.short}</a><nav aria-label="Main">{nav.map(([h,t]) => <a href={h} aria-current={p.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav></div></header>
-<main id="main"><div class="wrap grid" aria-hidden="true">{[1,2,3,4,5].map(n => <span>{n}</span>)}</div><slot /></main>
-<footer><div class="wrap"><span>{site.name}</span><span>Civil Engineering, Universitas Islam Indonesia</span></div></footer></body></html>
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content={description}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+{!p.startsWith('/404') && langs.map((l) => <link rel="alternate" hreflang={l} href={site + swap(p, l)} />)}
+{!p.startsWith('/404') && <link rel="alternate" hreflang="x-default" href={site + swap(p, 'en')} />}
+{lang === 'ar' && <><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"></>}
+</head>
+<body>
+<a class="skip" href="#main">{u.skip}</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href={path(lang, '/')}>{u.short}</a>
+  <nav aria-label={u.menu}>{nav.map(([h, label]) => <a href={path(lang, h)} aria-current={here(h) ? 'page' : undefined}>{label}</a>)}</nav>
+  <div class="lang" aria-label={u.languages}>{langs.map((l) => l === lang ? <b lang={l}>{langNames[l]}</b> : <a href={p.startsWith('/404') ? path(l, '/') : swap(p, l)} lang={l} hreflang={l}>{langNames[l]}</a>)}</div>
+</div></header>
+<main id="main"><div class="wrap grid" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span>{n}</span>)}</div><slot /></main>
+<footer><div class="wrap"><span>{u.name}</span><span>{u.footerLine}</span></div></footer>
+</body>
+</html>

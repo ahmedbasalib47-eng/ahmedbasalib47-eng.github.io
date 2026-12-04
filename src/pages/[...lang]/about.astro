@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro';
+import { skills, tx } from '../../data/site'; import { projectsIn, slugOf } from '../../data/projects'; import { path, t, staticLangPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.props.lang as Lang; const u = t(lang); const a = u.about;
+const ps = await projectsIn(lang);
+const href = (c: string) => path(lang, c === 'R01' ? '/research/' : `/projects/${slugOf(ps.find((p) => p.data.code === c)!)}/`);
+---
+<Base title={`${a.title}: ${u.short}`} lang={lang}>
+<Head title={a.title} lead={a.lead} no="G-002" label={u.sheet} rows={a.tb} />
+<section><div class="wrap two"><div><h2>{a.work}</h2><p class="lead">{a.workText}</p></div><div><h2>{a.interests}</h2><ul>{a.interestList.map((i) => <li>{i}</li>)}</ul></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>{a.skills}</h2></div><div class="scroll"><table><thead><tr>{a.skillCols.map((h) => <th>{h}</th>)}</tr></thead><tbody>{skills.map((s) => <tr><td>{tx(s.group, lang)}</td><td>{tx(s.items, lang)}</td><td>{s.proof.map((c, i) => <>{i > 0 && ', '}<a href={href(c)}>{c}</a></>)}</td></tr>)}</tbody></table></div></div></section>
+<section><div class="wrap two"><div><h2>{a.education}</h2><ul><li><b>{u.cv.eduText[0]}</b><br />{a.eduUii}</li><li><b>{a.school}</b><br />2020–2023</li></ul></div><div><h2>{a.languages}</h2><ul>{a.langList.map(([l, v]) => <li><b>{l}:</b> {v}</li>)}</ul></div></div></section>
+</Base>

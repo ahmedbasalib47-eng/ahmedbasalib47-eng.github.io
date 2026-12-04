@@ -1,6 +1,6 @@
 ---
 import TitleBlock from './TitleBlock.astro';
-interface Props { title: string; lead?: string; no: string; rows: [string, string][]; code?: string }
-const { title, lead, no, rows, code } = Astro.props;
+interface Props { title: string; lead?: string; no: string; rows: [string, string][]; code?: string; label: string }
+const { title, lead, no, rows, code, label } = Astro.props;
 ---
-<div class="wrap case"><div>{code && <span class="code">{code}</span>}<h1 set:html={title.replace('Mixed-Use','<span style="white-space:nowrap">Mixed-Use</span>')} />{lead && <p class="lead">{lead}</p>}</div><TitleBlock no={no} rows={rows} /></div>
+<div class="wrap case"><div>{code && <span class="code">{code}</span>}<h1 set:html={title.replace('Mixed-Use', '<span style="white-space:nowrap">Mixed-Use</span>')} />{lead && <p class="lead">{lead}</p>}</div><TitleBlock no={no} rows={rows} label={label} /></div>

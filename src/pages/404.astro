@@ -1,4 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../layouts/Base.astro'; import { ui, langs } from '../i18n/ui';
 ---
-<Base title="Page not found"><div class="wrap case"><div><h1>Page not found</h1><p class="lead"><a href="/">Go to the home page</a></p></div></div></Base>
+<Base title="Page not found" lang="en"><div class="wrap case"><div><h1>{ui.en.notFound.title}</h1><ul class="nf">{langs.map((l) => <li lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}><a href={l === 'en' ? '/' : `/${l}/`}>{ui[l].notFound.home}</a></li>)}</ul></div></div></Base>
