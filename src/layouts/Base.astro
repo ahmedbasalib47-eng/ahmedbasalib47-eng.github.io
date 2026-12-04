@@ -1,0 +1,10 @@
+---
+import '../styles/global.css'; import { site } from '../data/site';
+interface Props { title: string; description?: string }
+const { title, description = 'Civil Engineering student at Universitas Islam Indonesia. Projects, research, and experience.' } = Astro.props;
+const p = Astro.url.pathname; const nav = [['/projects/','Projects'],['/research/','Research'],['/experience/','Experience'],['/credentials/','Credentials'],['/about/','About'],['/cv/','CV'],['/contact/','Contact']];
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:title" content={title}><meta property="og:description" content={description}></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/">{site.short}</a><nav aria-label="Main">{nav.map(([h,t]) => <a href={h} aria-current={p.startsWith(h) ? 'page' : undefined}>{t}</a>)}</nav></div></header>
+<main id="main"><div class="wrap grid" aria-hidden="true">{[1,2,3,4,5].map(n => <span>{n}</span>)}</div><slot /></main>
+<footer><div class="wrap"><span>{site.name}</span><span>Civil Engineering, Universitas Islam Indonesia</span></div></footer></body></html>

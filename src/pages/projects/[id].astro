@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content'; import { Image } from 'astro:assets'; import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Viewer from '../../components/Viewer.astro'; import { img } from '../../data/images';
+export async function getStaticPaths() { const ps = (await getCollection('projects')).sort((a,b) => a.data.code.localeCompare(b.data.code)); return ps.map((p,i) => ({ params: { id: p.id }, props: { p, next: ps[(i+1) % ps.length] } })); }
+const { p, next } = Astro.props; const d = p.data; const { Content } = await render(p);
+const rows: [string,string][] = [['Type', d.type],['Date', d.date]]; if (d.role) rows.push(['Role', d.role]); if (d.software.length) rows.push(['Software', d.software.join(', ')]); rows.push(['Status', d.status]);
+---
+<Base title={`${d.title}: Ahmed Basalib`} description={d.summary}>
+<Head title={d.title} lead={d.summary} no={d.code} code={d.code} rows={rows} />
+{d.cover && <div class="wrap"><figure class="wide"><Image src={img(d.cover)} alt={d.title} widths={[480,900,1400]} sizes="94vw" loading="eager" /></figure></div>}
+{d.gallery.length > 0 && <section class="plain"><div class="wrap"><div class="head"><h2>Drawing set</h2><p>Select an image to open it and zoom in.</p></div><Viewer items={d.gallery} /></div></section>}
+<section><div class="wrap prose"><Content /></div></section>
+<section class="band"><div class="wrap two"><div><h2>Next project</h2></div><div><p class="lead"><a href={`/projects/${next.id}/`}>{next.data.title}</a></p></div></div></section>
+</Base>

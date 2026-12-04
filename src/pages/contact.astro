@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { site } from '../data/site';
+const l = [['Email', site.email && `mailto:${site.email}`, site.email],['LinkedIn', site.linkedin, 'LinkedIn profile'],['GitHub', site.github, 'GitHub profile']].filter(x => x[1]);
+---
+<Base title="Contact: Ahmed Basalib"><Head title="Contact" lead="Open to internships, research, scholarships, and exchange programs." no="G-003" rows={[['Location','Yogyakarta, Indonesia']]} />
+<section><div class="wrap">{l.length ? <ul>{l.map(x => <li>{x[0]}: <a href={x[1]}>{x[2]}</a></li>)}</ul> : <p class="lead">Contact links will be added before the site is published.</p>}</div></section></Base>

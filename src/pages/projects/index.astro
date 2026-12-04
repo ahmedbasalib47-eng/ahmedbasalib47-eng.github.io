@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content'; import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Feature from '../../components/Feature.astro';
+const ps = (await getCollection('projects')).sort((a,b) => a.data.code.localeCompare(b.data.code)); const groups = [...new Set(ps.map(p => p.data.group))];
+---
+<Base title="Projects: Ahmed Basalib" description="Civil Engineering projects by Ahmed Basalib.">
+<Head title="Projects" lead="Design, construction, laboratory, and structural study projects." no="Register" rows={[['Projects', String(ps.length)],['Fields', groups.join(', ')]]} />
+<section><div class="wrap"><div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-g="">All</button>{groups.map(g => <button type="button" aria-pressed="false" data-g={g}>{g}</button>)}</div>
+<div>{ps.map(p => <div class="item" data-group={p.data.group}>{p.data.featured ? <Feature p={p} /> : <a class="row" href={`/projects/${p.id}/`}><span class="code">{p.data.code}</span><span><b>{p.data.title}</b><br />{p.data.summary}</span><span class="meta">{p.data.type}<br />{p.data.status}</span></a>}</div>)}</div></div></section>
+</Base>
+<script>
+const bs = document.querySelectorAll<HTMLButtonElement>('.filters button'); bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll<HTMLElement>('.item').forEach(i => { i.hidden = !!b.dataset.g && i.dataset.group !== b.dataset.g; }); }));
+</script>

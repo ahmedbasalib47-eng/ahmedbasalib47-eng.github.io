@@ -1,0 +1,5 @@
+---
+interface Props { no: string; rows: [string, string][] }
+const { no, rows } = Astro.props;
+---
+<dl class="tb"><div class="no"><dt>Sheet</dt><dd>{no}</dd></div>{rows.map(([a,b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>

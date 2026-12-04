@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro';
+---
+<Base title="Research: Ahmed Basalib" description="A research paper in progress on standard house design in Indonesia.">
+<Head title="Better standard homes, faster" code="R01" no="R01" lead="An AI-Driven Framework for the Standardization Phase of Construction Automation in Developing Countries’ Mass Housing Projects" rows={[['Type','Research paper'],['Role','Student author'],['Supervisor','Dr. Albani Musyafa, S.T., M.T., Ph.D.'],['Period','2026 to present'],['Status','In progress; not submitted']]} />
+<section><div class="wrap two"><div><h2>The problem</h2><p class="lead">The proposal reports that Indonesia targets three million homes a year, while industry capacity is about one million.</p></div><div><h2>The question</h2><p class="lead">How could AI help create safe, standard house designs for Yogyakarta?</p><p>The study looks at single-storey homes of 36 m².</p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>Three tools, one framework</h2></div><ul class="flow"><li><h3>Create</h3><p>One tool makes possible house designs.</p></li><li><h3>Check</h3><p>One tool compares designs with building rules.</p></li><li><h3>Predict</h3><p>One tool estimates how materials may perform.</p></li></ul></div></section>
+<section><div class="wrap two"><div><h2>Progress</h2><p>Results are not public yet.</p></div><ul class="prog">{[['Proposal','Done'],['Literature review','Done'],['First working model','Done'],['First manuscript draft','Done'],['Human and expert checks','In progress'],['Submission','Not started']].map(([a,b]) => <li>{a} <span class={b === 'Done' ? 'done' : ''}>{b}</span></li>)}</ul></div></section>
+</Base>
