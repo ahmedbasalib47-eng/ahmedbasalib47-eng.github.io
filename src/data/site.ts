@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 export type T = Record<Lang, string>;
 export const tx = (v: T | string | undefined, l: Lang) => (v === undefined ? '' : typeof v === 'string' ? v : v[l]);
 
-export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
+export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', linkedin: 'https://www.linkedin.com/in/ahmed-basalib-b78a92358', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
 
 export const experience: { role: T; org: T; date: T; note?: T; img?: string }[] = [
   { role: { en: 'Head of Social Committee', id: 'Ketua Komite Sosial', ar: 'مسؤول اللجنة الاجتماعية' },
