@@ -14,7 +14,12 @@ const here = (h: string) => p.startsWith(path(lang, h));
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content={description}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href={site + p}>
+<meta property="og:type" content="website"><meta property="og:url" content={site + p}><meta property="og:site_name" content={u.name}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}>
+<meta property="og:image" content={site + '/og.jpg'}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content={u.home.title}>
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : lang === 'id' ? 'id_ID' : 'ar_AR'}>
+<meta name="twitter:card" content="summary_large_image">
 {!p.startsWith('/404') && langs.map((l) => <link rel="alternate" hreflang={l} href={site + swap(p, l)} />)}
 {!p.startsWith('/404') && <link rel="alternate" hreflang="x-default" href={site + swap(p, 'en')} />}
 {lang === 'ar' && <><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap"></>}

@@ -8,7 +8,7 @@ const ps = await projectsIn(lang); const groups = [...new Set(ps.map((p) => p.da
 <Base title={`${pr.title}: ${u.short}`} lang={lang}>
 <Head title={pr.title} lead={pr.lead} no={pr.register} label={u.sheet} rows={[[pr.count, String(ps.length)], [pr.fields, groups.map((g) => pr.groups[g]).join(', ')]]} />
 <section><div class="wrap"><div class="filters" role="group" aria-label={pr.filter}><button type="button" aria-pressed="true" data-g="">{pr.all}</button>{groups.map((g) => <button type="button" aria-pressed="false" data-g={g}>{pr.groups[g]}</button>)}</div>
-<div>{ps.map((p) => <div class="item" data-group={p.data.group}>{p.data.featured ? <Feature p={p} lang={lang} /> : <a class="row" href={path(lang, `/projects/${slugOf(p)}/`)}><span class="code">{p.data.code}</span><span><b>{p.data.title}</b><br />{p.data.summary}</span><span class="meta">{p.data.type}<br />{p.data.status}</span></a>}</div>)}</div></div></section>
+<div>{ps.map((p) => <div class="item" data-group={p.data.group}>{p.data.featured ? <Feature p={p} lang={lang} level={2} /> : <a class="row" href={path(lang, `/projects/${slugOf(p)}/`)}><span class="code">{p.data.code}</span><span><b>{p.data.title}</b><br />{p.data.summary}</span><span class="meta">{p.data.type}<br />{p.data.status}</span></a>}</div>)}</div></div></section>
 </Base>
 <script>
 const bs = document.querySelectorAll<HTMLButtonElement>('.filters button'); bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); document.querySelectorAll<HTMLElement>('.item').forEach((i) => { i.hidden = !!b.dataset.g && i.dataset.group !== b.dataset.g; }); }));
