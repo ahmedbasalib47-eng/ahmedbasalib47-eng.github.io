@@ -4,26 +4,26 @@ import type { Lang } from '../i18n/ui';
 export type T = Record<Lang, string>;
 export const tx = (v: T | string | undefined, l: Lang) => (v === undefined ? '' : typeof v === 'string' ? v : v[l]);
 
-export const site = { email: 'ahmedbasalib47@gmail.com', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
+export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', linkedin: '', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
 
-export const experience: { role: T; org: T; date: T; note?: T }[] = [
+export const experience: { role: T; org: T; date: T; note?: T; img: string }[] = [
   { role: { en: 'Student Ambassador, Civil Engineering', id: 'Duta Mahasiswa, Teknik Sipil', ar: 'سفير طلابي لقسم الهندسة المدنية' },
-    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2025–2026', id: '2025–2026', ar: '2025–2026' } },
+    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2025–2026', id: '2025–2026', ar: '2025–2026' }, img: 'exp-ambassador' },
   { role: { en: 'Member, Event Division', id: 'Anggota Divisi Acara', ar: 'عضو قسم الفعاليات' },
-    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2025/2026', id: '2025/2026', ar: '2025/2026' } },
+    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2025/2026', id: '2025/2026', ar: '2025/2026' }, img: 'exp-event' },
   { role: { en: 'Online Volunteer, Agenda 2063 in Power Spaces', id: 'Relawan Daring, Agenda 2063 in Power Spaces', ar: 'متطوع عن بُعد، مبادرة Agenda 2063 in Power Spaces' },
     org: { en: 'UN Volunteers with UNDP', id: 'UN Volunteers bersama UNDP', ar: 'برنامج متطوعي الأمم المتحدة مع UNDP' },
     date: { en: 'From 30 July 2025', id: 'Mulai 30 Juli 2025', ar: 'ابتداءً من 30 يوليو 2025' },
-    note: { en: '10 hours a week for 12 weeks', id: '10 jam per minggu selama 12 minggu', ar: '10 ساعات أسبوعيًا لمدة 12 أسبوعًا' } },
+    note: { en: '10 hours a week for 12 weeks', id: '10 jam per minggu selama 12 minggu', ar: '10 ساعات أسبوعيًا لمدة 12 أسبوعًا' }, img: 'exp-undp' },
   { role: { en: 'Online Volunteer, UNFPA report outreach', id: 'Relawan Daring, penyebaran laporan UNFPA', ar: 'متطوع عن بُعد، نشر تقرير UNFPA' },
     org: { en: 'UN Volunteers with UNFPA Morocco', id: 'UN Volunteers bersama UNFPA Maroko', ar: 'برنامج متطوعي الأمم المتحدة مع UNFPA المغرب' },
     date: { en: 'From 9 July 2025', id: 'Mulai 9 Juli 2025', ar: 'ابتداءً من 9 يوليو 2025' },
-    note: { en: '5 hours a week for 2 weeks', id: '5 jam per minggu selama 2 minggu', ar: '5 ساعات أسبوعيًا لمدة أسبوعين' } },
+    note: { en: '5 hours a week for 2 weeks', id: '5 jam per minggu selama 2 minggu', ar: '5 ساعات أسبوعيًا لمدة أسبوعين' }, img: 'exp-unfpa' },
   { role: { en: 'Media Team, Election Committee Board', id: 'Tim Media, Panitia Pemilihan', ar: 'الفريق الإعلامي، لجنة الانتخابات' },
-    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2024/2025', id: '2024/2025', ar: '2024/2025' } },
+    org: { en: 'UII Global', id: 'UII Global', ar: 'UII Global' }, date: { en: '2024/2025', id: '2024/2025', ar: '2024/2025' }, img: 'exp-election' },
   { role: { en: 'Contributor, Global Cultural Link Program', id: 'Kontributor, Global Cultural Link Program', ar: 'مشارك، برنامج Global Cultural Link' },
     org: { en: 'SMA Unggulan Rushd', id: 'SMA Unggulan Rushd', ar: 'مدرسة SMA Unggulan Rushd' },
-    date: { en: '29 October 2025', id: '29 Oktober 2025', ar: '29 أكتوبر 2025' } },
+    date: { en: '29 October 2025', id: '29 Oktober 2025', ar: '29 أكتوبر 2025' }, img: 'exp-rushd' },
 ];
 
 const G: Record<string, T> = {

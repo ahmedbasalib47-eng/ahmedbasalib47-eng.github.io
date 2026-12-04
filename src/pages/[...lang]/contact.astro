@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'; import Head from '../../components/
 import { site } from '../../data/site'; import { t, staticLangPaths, type Lang } from '../../i18n/ui';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.props.lang as Lang; const u = t(lang); const c = u.contact;
-const links = [[c.email, site.email && `mailto:${site.email}`, site.email], ['LinkedIn', site.linkedin, 'LinkedIn'], ['GitHub', site.github, c.github]].filter((x) => x[1]);
+const links = [[c.email, site.email && `mailto:${site.email}`, site.email], [c.phone, site.tel && `tel:${site.tel}`, site.phone], ['LinkedIn', site.linkedin, 'LinkedIn'], ['GitHub', site.github, c.github]].filter((x) => x[1]);
 ---
 <Base title={`${c.title}: ${u.short}`} lang={lang}>
 <Head title={c.title} lead={c.lead} no="G-003" label={u.sheet} rows={c.tb} />
