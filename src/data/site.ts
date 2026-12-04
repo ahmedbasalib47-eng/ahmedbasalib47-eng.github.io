@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 export type T = Record<Lang, string>;
 export const tx = (v: T | string | undefined, l: Lang) => (v === undefined ? '' : typeof v === 'string' ? v : v[l]);
 
-export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', linkedin: 'https://www.linkedin.com/in/ahmed-basalib-b78a92358', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
+export const site = { email: 'ahmedbasalib47@gmail.com', phone: '+62 822-2701-8580', tel: '+6282227018580', whatsapp: 'https://wa.me/6282227018580', linkedin: 'https://www.linkedin.com/in/ahmed-basalib-b78a92358', github: 'https://github.com/ahmedbasalib47-eng', cv: '/cv/Ahmed_Basalib_CV.pdf' };
 
 export const experience: { role: T; org: T; date: T; note?: T; img?: string }[] = [
   { role: { en: 'Head of Social Committee', id: 'Ketua Komite Sosial', ar: 'مسؤول اللجنة الاجتماعية' },
@@ -65,4 +65,16 @@ export const skills: { group: T; items: T; proof: string[] }[] = [
   { group: { en: 'Technical reports', id: 'Laporan teknis', ar: 'التقارير الفنية' }, items: { en: 'Report writing', id: 'Penulisan laporan', ar: 'كتابة التقارير' }, proof: ['P01', 'P04', 'P06'] },
   { group: { en: 'Laboratory', id: 'Laboratorium', ar: 'المختبر' }, items: { en: 'Fluid and soil mechanics tests', id: 'Uji mekanika fluida dan mekanika tanah', ar: 'اختبارات ميكانيكا الموائع وميكانيكا التربة' }, proof: ['P05', 'P07'] },
   { group: { en: 'Research', id: 'Penelitian', ar: 'البحث' }, items: { en: 'Literature review', id: 'Kajian pustaka', ar: 'مراجعة الأدبيات' }, proof: ['R01'] },
+];
+
+/** Logbook on the home page: newest first. Add one line for each new piece of work. */
+export const logbook: { date: string; text: T; href: string }[] = [
+  { date: '2026-12', href: '/projects/p01-five-storey-building/', text: { en: 'Portfolio linked with LinkedIn; original AutoCAD, Revit, and SAP2000 files published.', id: 'Portofolio terhubung dengan LinkedIn; berkas asli AutoCAD, Revit, dan SAP2000 dipublikasikan.', ar: 'ربط الموقع بحساب LinkedIn ونشر الملفات الأصلية لبرامج AutoCAD وRevit وSAP2000.' } },
+  { date: '2026-11', href: '/projects/p01-five-storey-building/', text: { en: 'Five-storey building completed: drawings, Revit model, SAP2000 analysis, and schedule.', id: 'Gedung lima lantai selesai: gambar, model Revit, analisis SAP2000, dan jadwal.', ar: 'اكتمال مشروع المبنى ذي الطوابق الخمسة: اللوحات ونموذج Revit وتحليل SAP2000 والجدول الزمني.' } },
+  { date: '2026-11', href: '/projects/p06-steel-bridges/', text: { en: 'Field study of two steel bridges in Sleman for Steel Structures.', id: 'Studi lapangan dua jembatan baja di Sleman untuk mata kuliah Struktur Baja.', ar: 'دراسة ميدانية لجسرين فولاذيين في سليمان لمقرر المنشآت الفولاذية.' } },
+  { date: '2026-11', href: '/credentials/', text: { en: 'UII-UMK-RUAS Nusantara Joint Architecture Design Studio.', id: 'UII-UMK-RUAS Nusantara Joint Architecture Design Studio.', ar: 'المشاركة في استوديو التصميم المعماري المشترك UII-UMK-RUAS Nusantara.' } },
+  { date: '2026-08', href: '/credentials/', text: { en: 'ASEAN Student Mobility 2026, 180 hours.', id: 'ASEAN Student Mobility 2026, 180 jam.', ar: 'برنامج ASEAN Student Mobility 2026، بواقع 180 ساعة.' } },
+  { date: '2026-05', href: '/about/', text: { en: 'TOEFL ITP 557, Silver (B2).', id: 'TOEFL ITP 557, Silver (B2).', ar: 'اجتياز اختبار TOEFL ITP بدرجة 557، المستوى الفضي (B2).' } },
+  { date: '2025-11', href: '/experience/', text: { en: 'Delegate at AYEV #4 in Singapore and Malaysia.', id: 'Delegasi AYEV #4 di Singapura dan Malaysia.', ar: 'مندوب في برنامج AYEV #4 في سنغافورة وماليزيا.' } },
+  { date: '2025-08', href: '/credentials/', text: { en: 'Best Project-Based Presentation award, GeoAdventures.', id: 'Penghargaan Best Project-Based Presentation, GeoAdventures.', ar: 'جائزة أفضل عرض قائم على مشروع في برنامج GeoAdventures.' } },
 ];

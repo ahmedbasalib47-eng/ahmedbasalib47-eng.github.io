@@ -1,17 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro'; import TitleBlock from '../../components/TitleBlock.astro'; import Feature from '../../components/Feature.astro'; import Elevation from '../../components/Elevation.astro';
-import { img } from '../../data/images'; import { experience, credentials, tx } from '../../data/site'; import { projectsIn } from '../../data/projects';
+import { img } from '../../data/images'; import { experience, credentials, logbook, site, tx } from '../../data/site'; import { sourceFiles } from '../../data/files'; import { projectsIn } from '../../data/projects';
 import { path, t, staticLangPaths, type Lang } from '../../i18n/ui';
 export const getStaticPaths = staticLangPaths;
 const lang = Astro.props.lang as Lang; const u = t(lang); const h = u.home;
 const ps = await projectsIn(lang);
+const st = h.stats; const pages = ps.reduce((n, p) => n + p.data.reports.reduce((m: number, r: any) => m + r.pages, 0), 0);
+const stats: [number, string][] = [[ps.length, st.projects], [pages, st.pages], [Object.values(sourceFiles).flat().length, st.files], [experience.length, st.roles], [credentials.length + experience.filter((x) => x.img).length, st.certs], [3, st.langs]];
+const quick: [string, string][] = [['Email', 'mailto:' + site.email], ['WhatsApp', site.whatsapp], ['LinkedIn', site.linkedin], ['GitHub', site.github], [u.nav.cv + ' (PDF)', site.cv]];
 ---
 <Base title={h.title} lang={lang}>
-<div class="wrap hero"><div><p class="kicker"><span class="lvl" aria-hidden="true"></span>{u.kicker}</p><h1>{u.name}</h1><p class="lead">{h.lead}</p><div class="btns"><a class="btn" href={path(lang, '/projects/')}>{h.seeProjects}</a><a class="btn alt" href={path(lang, '/research/')}>{h.seeResearch}</a><a class="btn alt" href={path(lang, '/cv/')}>{h.seeCv}</a></div></div><div><div class="portrait"><Image src={img('portrait')} alt={h.portrait} widths={[360, 720]} sizes="360px" loading="eager" /></div><TitleBlock no="G-001" rows={h.tb} label={u.sheet} /></div></div>
+<div class="wrap hero"><div><p class="avail"><span class="dot" aria-hidden="true"></span>{h.open}</p><p class="kicker"><span class="lvl" aria-hidden="true"></span>{u.kicker}</p><h1>{u.name}</h1><p class="lead">{h.lead}</p><div class="btns"><a class="btn" href={path(lang, '/projects/')}>{h.seeProjects}</a><a class="btn alt" href={path(lang, '/research/')}>{h.seeResearch}</a><a class="btn alt" href={path(lang, '/cv/')}>{h.seeCv}</a></div><p class="quick">{quick.filter((q) => q[1]).map(([l, href]) => <a href={href} rel={href.startsWith('http') ? 'noopener' : undefined} target={href.startsWith('http') ? '_blank' : undefined}>{l}</a>)}</p></div><div><div class="portrait"><Image src={img('portrait')} alt={h.portrait} widths={[360, 720]} sizes="360px" loading="eager" /></div><TitleBlock no="G-001" rows={h.tb} label={u.sheet} /></div></div>
 <Elevation caption={u.elev} />
+<div class="wrap"><dl class="stats">{stats.map(([n, l]) => <div><dt>{l}</dt><dd>{n}</dd></div>)}</dl></div>
 <section><div class="wrap"><div class="head"><h2>{h.oneBuilding}</h2></div><div class="three">{h.stages.map(([f, a, b]) => <figure><Image src={img('p01/' + f)} alt={`${a} ${b}`} widths={[400, 800]} sizes="(max-width:820px) 94vw, 400px" /><figcaption><b>{a}</b> {b}</figcaption></figure>)}</div></div></section>
 <section><div class="wrap"><div class="head"><h2>{h.projects}</h2></div>{ps.filter((p) => p.data.featured).map((p) => <Feature p={p} lang={lang} />)}<p class="more"><a href={path(lang, '/projects/')}>{h.allProjects}</a></p></div></section>
 <section class="band"><div class="wrap two"><div><span class="code">R01</span><h2>{h.researchTitle}</h2></div><div><p class="lead">{h.researchLead}</p><p class="meta">{h.researchMeta}</p><p><a href={path(lang, '/research/')}>{h.readPaper}</a></p></div></div></section>
 <section><div class="wrap two"><div><h2>{h.experience}</h2><ul>{experience.slice(0, 4).map((e) => <li><b>{tx(e.role, lang)}</b><br />{tx(e.org, lang)}, {tx(e.date, lang)}</li>)}</ul><p><a href={path(lang, '/experience/')}>{h.allExperience}</a></p></div><div><h2>{h.credentials}</h2><ul>{credentials.slice(0, 3).concat(credentials[5]).map((c) => <li><b>{c.title}</b><br />{tx(c.org, lang)}, {tx(c.date, lang)}</li>)}</ul><p><a href={path(lang, '/credentials/')}>{h.allCredentials}</a></p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>{h.log}</h2><p>{h.logLead}</p></div><ol class="log">{logbook.map((e) => <li><time datetime={e.date}>{e.date}</time><a href={path(lang, e.href)}>{tx(e.text, lang)}</a></li>)}</ol></div></section>
 </Base>

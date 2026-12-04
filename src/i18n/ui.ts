@@ -18,6 +18,7 @@ const en = {
   footer: { pages: 'Pages', contact: 'Contact', updated: 'Updated', updatedValue: 'December 2026', rights: 'All rights reserved.' },
   sheet: 'Sheet',
   home: {
+    open: 'Open to internships and research', stats: { projects: 'Projects', pages: 'Report pages', files: 'Original model files', roles: 'Roles', certs: 'Certificates', langs: 'Languages' }, log: 'Logbook', logLead: 'Recent work and milestones, newest first.',
     title: 'Ahmed Basalib: Civil Engineering Student',
     lead: 'International Civil Engineering student at Universitas Islam Indonesia, Yogyakarta. I design, model, and study buildings, with a focus on safe structures and better construction.',
     seeProjects: 'See projects', seeResearch: 'See research', seeCv: 'See CV', portrait: 'Ahmed Basalib in a dark suit and tie',
@@ -75,6 +76,7 @@ const id: Dict = {
   footer: { pages: 'Halaman', contact: 'Kontak', updated: 'Diperbarui', updatedValue: 'Desember 2026', rights: 'Hak cipta dilindungi.' },
   sheet: 'Lembar',
   home: {
+    open: 'Terbuka untuk magang dan penelitian', stats: { projects: 'Proyek', pages: 'Halaman laporan', files: 'Berkas model asli', roles: 'Peran', certs: 'Sertifikat', langs: 'Bahasa' }, log: 'Catatan', logLead: 'Pekerjaan dan pencapaian terbaru, dari yang terbaru.',
     title: 'Ahmed Basalib: Mahasiswa Teknik Sipil',
     lead: 'Mahasiswa internasional Teknik Sipil di Universitas Islam Indonesia, Yogyakarta. Saya merancang, memodelkan, dan mengkaji bangunan, dengan fokus pada struktur yang aman dan konstruksi yang lebih baik.',
     seeProjects: 'Lihat proyek', seeResearch: 'Lihat penelitian', seeCv: 'Lihat CV', portrait: 'Ahmed Basalib mengenakan jas gelap dan dasi',
@@ -130,6 +132,7 @@ const ar: Dict = {
   footer: { pages: 'الصفحات', contact: 'التواصل', updated: 'آخر تحديث', updatedValue: 'ديسمبر 2026', rights: 'جميع الحقوق محفوظة.' },
   sheet: 'اللوحة',
   home: {
+    open: 'متاح للتدريب والبحث', stats: { projects: 'المشاريع', pages: 'صفحات التقارير', files: 'ملفات النماذج الأصلية', roles: 'الأدوار', certs: 'الشهادات', langs: 'اللغات' }, log: 'سجل الأعمال', logLead: 'أحدث الأعمال والمحطات، من الأحدث إلى الأقدم.',
     title: 'أحمد باصليب: طالب هندسة مدنية',
     lead: 'طالب دولي في الهندسة المدنية بالجامعة الإسلامية الإندونيسية في يوجياكارتا. أصمّم المباني وأنمذجها وأدرسها، مع التركيز على سلامة المنشآت وتحسين أساليب البناء.',
     seeProjects: 'عرض المشاريع', seeResearch: 'عرض البحث', seeCv: 'السيرة الذاتية', portrait: 'أحمد باصليب ببدلة داكنة وربطة عنق',
